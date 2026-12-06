@@ -2,6 +2,9 @@
  * Filter mock products by search keyword and filters (category, customizable, maxPrice).
  * Used when API returns no/invalid results so search and filter still work.
  */
+/** Top of the price slider. At this value the price filter means "no limit". */
+export const PRICE_FILTER_MAX = 10000;
+
 export function filterMockProducts(products, searchTerm, filters) {
     let list = [...products];
     const term = (searchTerm || '').trim().toLowerCase();
@@ -20,7 +23,7 @@ export function filterMockProducts(products, searchTerm, filters) {
     if (filters.customizableOnly) {
         list = list.filter(p => p.customizable === true);
     }
-    if (filters.maxPrice != null) {
+    if (filters.maxPrice != null && filters.maxPrice < PRICE_FILTER_MAX) {
         list = list.filter(p => (p.price || 0) <= filters.maxPrice);
     }
     return list;

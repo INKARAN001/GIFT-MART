@@ -8,6 +8,7 @@ export default function ProductSearchBar({ searchTerm, onSearchChange }) {
             </span>
             <input
                 type="text"
+                aria-label="Search products"
                 className="form-control"
                 placeholder="Search by name, category, or tags (e.g., 'rose', 'custom')"
                 value={searchTerm}
@@ -15,7 +16,9 @@ export default function ProductSearchBar({ searchTerm, onSearchChange }) {
                 style={{ paddingLeft: '48px', height: '54px', borderRadius: 'var(--radius-xl)' }}
             />
             {searchTerm && (
-                <button 
+                <button
+                    type="button"
+                    aria-label="Clear search"
                     className="btn-ghost" 
                     onClick={() => onSearchChange('')}
                     style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', padding: '8px' }}

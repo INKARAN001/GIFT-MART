@@ -4,8 +4,8 @@ This is the **Java backend** for Gift Mart. It uses the **same MongoDB database*
 
 ## Requirements
 
-- **Java 17+**
-- **Maven 3.6+**
+- **Java 25+**
+- **Maven 3.6.3+**
 - **MongoDB** (local or Atlas)
 
 ## Quick start
@@ -43,7 +43,7 @@ Point the frontend to **http://localhost:5000** (same as the Node backend). The 
 - `GET/POST/PUT/DELETE /api/admin/*` (admin only)
 - `PUT /api/admin/orders/:id/payment-status` (update payment status)
 
-**Default admin:** `admin@giftmart.com` / `admin123`
+**Admin account:** there is no built-in default. Set `ADMIN_PASSWORD` (at least 10 characters) and optionally `ADMIN_EMAIL` (default `admin@giftmart.com`) before the first start, and the account is created automatically. If an existing admin still uses the old default password, a security warning is logged at startup.
 
 ## Project structure
 

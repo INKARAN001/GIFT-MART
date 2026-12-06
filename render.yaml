@@ -13,6 +13,10 @@ services:
     envVars:
       - key: MONGODB_URI
         sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: JWT_SECRET
         sync: false
       - key: FRONTEND_URL

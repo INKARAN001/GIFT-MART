@@ -36,16 +36,16 @@ export default function Unsubscribe() {
       {!done && !err && (
         <div className="page-loading--spinner" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', minHeight: 120 }}>
           <span className="gm-spinner" aria-hidden />
-          <span style={{ color: '#64748b' }}>Updating your preferences…</span>
+          <span style={{ color: 'var(--gm-ink-3)' }}>Updating your preferences…</span>
         </div>
       )}
       {done && !err && (
         <div className="gm-card-surface" style={{ padding: '1.75rem 1.25rem', textAlign: 'center' }}>
-          <p style={{ fontSize: '1.15rem', fontWeight: 700, color: '#065f46', margin: '0 0 0.75rem', lineHeight: 1.4 }}>
+          <p style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--gm-success-ink)', margin: '0 0 0.75rem', lineHeight: 1.4 }}>
             You have been unsubscribed successfully.
           </p>
           {msg && (
-            <p style={{ margin: 0, fontSize: '0.92rem', color: '#64748b', lineHeight: 1.5 }}>{msg}</p>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--gm-ink-3)', lineHeight: 1.5 }}>{msg}</p>
           )}
         </div>
       )}

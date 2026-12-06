@@ -22,6 +22,8 @@ function overlayBadgeLabel(cat) {
 export default function CategoryCarousel({ categoryCards }) {
   const scrollerRef = useRef(null);
   const [active, setActive] = useState(0);
+  // Only show arrows/dots/fades when the cards overflow (on wide screens all cards may fit)
+  const [canScroll, setCanScroll] = useState(true);
 
   const scrollToIndex = useCallback((i) => {
     const el = scrollerRef.current;
@@ -65,6 +67,20 @@ export default function CategoryCarousel({ categoryCards }) {
     return () => el.removeEventListener('scroll', onScroll);
   }, [updateActiveFromScroll, carouselDeckKey]);
 
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return undefined;
+    const measure = () => setCanScroll(el.scrollWidth > el.clientWidth + 4);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [carouselDeckKey]);
+
   const goDir = (dir) => {
     const n = categoryCards.length;
     if (n <= 1) return;
@@ -93,7 +109,8 @@ export default function CategoryCarousel({ categoryCards }) {
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
-      {/* Edge fades */}
+      {/* Edge fades + arrows only when there is something to scroll */}
+      {canScroll && (<>
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-10 sm:w-16 bg-gradient-to-r from-background-light dark:from-background-dark to-transparent"
         aria-hidden
@@ -110,7 +127,7 @@ export default function CategoryCarousel({ categoryCards }) {
         className="absolute left-0 sm:left-2 top-1/2 z-[2] -translate-y-1/2 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-slate-700 shadow-lg backdrop-blur-sm transition-all hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-slate-700 dark:border-slate-600 dark:bg-slate-900/95 dark:text-slate-100 dark:hover:bg-primary dark:disabled:hover:bg-slate-900"
         aria-label="Previous category (loops to end)"
       >
-        <span className="material-symbols-outlined text-2xl">chevron_left</span>
+        <span className="material-symbols-outlined text-2xl" aria-hidden>chevron_left</span>
       </button>
       <button
         type="button"
@@ -119,12 +136,13 @@ export default function CategoryCarousel({ categoryCards }) {
         className="absolute right-0 sm:right-2 top-1/2 z-[2] -translate-y-1/2 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-slate-200/80 bg-white/95 text-slate-700 shadow-lg backdrop-blur-sm transition-all hover:bg-primary hover:text-white hover:border-primary disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-slate-700 dark:border-slate-600 dark:bg-slate-900/95 dark:text-slate-100 dark:hover:bg-primary dark:disabled:hover:bg-slate-900"
         aria-label="Next category (loops to start)"
       >
-        <span className="material-symbols-outlined text-2xl">chevron_right</span>
+        <span className="material-symbols-outlined text-2xl" aria-hidden>chevron_right</span>
       </button>
+      </>)}
 
       <div
         ref={scrollerRef}
-        className="flex gap-5 sm:gap-6 lg:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory px-2 sm:px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`flex ${canScroll ? '' : 'justify-center'} gap-5 sm:gap-6 lg:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory px-2 sm:px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {categoryCards.map((cat, idx) => (
           <Link
@@ -153,6 +171,7 @@ export default function CategoryCarousel({ categoryCards }) {
       </div>
 
       {/* Dots */}
+      {canScroll && (
       <div className="flex justify-center gap-2 mt-8" role="tablist" aria-label="Category slides">
         {categoryCards.map((cat, i) => (
           <button
@@ -168,6 +187,7 @@ export default function CategoryCarousel({ categoryCards }) {
           />
         ))}
       </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,9 @@ import { CartProvider } from './context/CartContext';
 import RootErrorBoundary from './components/RootErrorBoundary';
 import './tailwind.css';
 import './styles/index.css';
+import './styles/tokens.css';
+import './styles/interactions.css';
+import './styles/theme-dark.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

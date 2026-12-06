@@ -493,3 +493,11 @@
     line-height: 1.5;
     color: var(--pd-muted);
 }
+
+.pd-cart-toast--figma.pd-cart-toast--error {
+    color: #b91c1c;
+    background: rgba(185, 28, 28, 0.08);
+    border-color: rgba(185, 28, 28, 0.3);
+}
+html.dark .pd-cart-toast--figma { color: #86efac; background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.35); }
+html.dark .pd-cart-toast--figma.pd-cart-toast--error { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); }

@@ -39,11 +39,11 @@ export default function FooterNew() {
           <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <span className="material-symbols-outlined text-primary">location_on</span>
-              <span>KKS Road,Jaffna,Srilanka</span>
+              <span>KKS Road, Jaffna, Sri Lanka</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="material-symbols-outlined text-primary">mail</span>
-              <a href="mailto:hello@giftmart.com" className="hover:text-primary transition-colors">contact@giftmart.com</a>
+              <a href="mailto:contact@giftmart.com" className="hover:text-primary transition-colors">contact@giftmart.com</a>
             </li>
           </ul>
         </div>

@@ -10,7 +10,7 @@ export default {
       colors: {
         primary: "#5F9EA0",
         "background-light": "#EFF5DF",
-        "background-dark": "#221610",
+        "background-dark": "#15181c",
         "slate-deep": "#1a252f",
       },
       fontFamily: {

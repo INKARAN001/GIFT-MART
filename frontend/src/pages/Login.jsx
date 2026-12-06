@@ -23,7 +23,6 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
-  const [showSplash, setShowSplash] = useState(true);
 
   // email verification (after signup)
   const [pendingVerifyEmail, setPendingVerifyEmail] = useState('');
@@ -36,14 +35,6 @@ export default function Login() {
   const [forgotMsg, setForgotMsg] = useState('');
   const [forgotError, setForgotError] = useState('');
   const [forgotLoading, setForgotLoading] = useState(false);
-
-  useEffect(() => {
-    // Hide splash screen after 3 seconds
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (location.state?.signup) setView('signup');
@@ -172,18 +163,8 @@ export default function Login() {
 
   return (
     <div className="login-page-container">
-      {/* Splash Screen */}
-      <div className={`splash-screen ${!showSplash ? 'splash-hidden' : ''}`} id="splash-screen">
-        <div className="splash-logo-container">
-          <img alt="Gift Mart Logo" className="splash-logo" src="/logo.png" />
-          <div className="splash-pulse-ring"></div>
-        </div>
-        <h1 className="splash-title">Gift Mart</h1>
-        <p className="splash-subtitle">Elevated Gifting</p>
-      </div>
-
-      {/* Main Container */}
-      <main className={`main-content ${!showSplash ? 'visible' : ''}`} id="main-content">
+      {/* Main Container (slides up on mount; no blocking splash so the form is usable immediately) */}
+      <div className="main-content visible" id="main-content">
         <section className="auth-card">
           {/* Sliding Header Toggle */}
           <div className="auth-toggle">
@@ -298,9 +279,9 @@ export default function Login() {
         </section>
 
         <footer className="login-footer">
-          <p>© 2024 Gift Mart Luxury Collection</p>
+          <p>© {new Date().getFullYear()} Gift Mart Luxury Collection</p>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

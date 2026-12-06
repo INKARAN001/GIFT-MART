@@ -5,3 +5,18 @@
 # ── OS files ──────────────────────────────────────────────────
 *.DS_Store
 Thumbs.db
+# ── Environment files (secrets) ───────────────────────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ── Dependencies ──────────────────────────────────────────────
+node_modules/
+
+# ── Build output ──────────────────────────────────────────────
+frontend/dist/
+backend-java/target/
+
+# ── Backend local config (contains secrets) ───────────────────
+application-local.properties

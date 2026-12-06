@@ -32,6 +32,13 @@ const DISPOSABLE_DOMAINS = new Set([
   'mintemail.com', 'tempail.com', 'anonymbox.com', 'discard.email', 'tmpeml.com',
 ]);
 
+const HIGHLIGHTS = [
+  { icon: 'auto_awesome', title: 'Customizable gifts', text: 'Personalise bouquets, frames & boxes' },
+  { icon: 'local_shipping', title: 'Island-wide delivery', text: 'Shipped from our Jaffna studio' },
+  { icon: 'lock', title: 'Secure checkout', text: 'Card payments powered by Stripe' },
+  { icon: 'travel_explore', title: 'Live order tracking', text: 'Follow your gift on the map' },
+];
+
 function isDisposableEmail(email) {
   const domain = email.split('@')[1]?.toLowerCase();
   return domain ? DISPOSABLE_DOMAINS.has(domain) : true;
@@ -180,18 +187,36 @@ export default function Home() {
       </section>
 
       {/* Shop Collection CTA below video */}
-      <section className="flex justify-center py-10 bg-background-light dark:bg-background-dark">
+      <section className="flex flex-col items-center gap-10 py-10 px-4 bg-background-light dark:bg-background-dark">
         <Link
           to="/products"
-          className="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/20 transition-all inline-block"
+          className="group bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
         >
           Shop Collection
+          <span className="material-symbols-outlined transition-transform group-hover:translate-x-1" aria-hidden>arrow_forward</span>
         </Link>
+
+        <ul className="w-full max-w-[1100px] grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Why shop with Gift Mart">
+          {HIGHLIGHTS.map((h, i) => (
+            <li
+              key={h.title}
+              data-reveal
+              style={{ '--reveal-delay': `${i * 80}ms` }}
+              className="gm-feature-card flex items-start gap-3 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200/70 dark:border-slate-800 p-4 sm:p-5"
+            >
+              <span className="material-symbols-outlined shrink-0 rounded-xl bg-primary/10 text-primary p-2" aria-hidden>{h.icon}</span>
+              <div className="min-w-0">
+                <p className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">{h.title}</p>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">{h.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Category carousel */}
-      <main id="categories" className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <section id="categories" className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-xl">
             <span className="section-label">Curated Categories</span>
             <h3 className="font-serif text-4xl md:text-5xl text-slate-900 dark:text-white">Gifts for every chapter of life</h3>
@@ -201,12 +226,14 @@ export default function Home() {
             <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </Link>
         </div>
-        <CategoryCarousel categoryCards={categoryCards} />
-      </main>
+        <div data-reveal>
+          <CategoryCarousel categoryCards={categoryCards} />
+        </div>
+      </section>
 
       {/* Call to Action */}
-      <section className="bg-primary/5 dark:bg-primary/10 py-20">
-        <div className="max-w-4xl mx-auto text-center px-6">
+      <section className="bg-primary/5 dark:bg-primary/10 py-16 sm:py-20">
+        <div data-reveal className="max-w-4xl mx-auto text-center px-4 sm:px-6">
           <h3 className="font-serif text-4xl md:text-5xl mb-6 text-slate-900 dark:text-white">Join the Art of Giving</h3>
           <p className="text-slate-600 dark:text-slate-400 mb-10 text-lg">
             {step === 'email'

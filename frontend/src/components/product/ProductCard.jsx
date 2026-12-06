@@ -197,20 +197,6 @@ export default function ProductCard({ product, expanded, onProductClick, overlay
                     ) : null}
                 </div>
             )}
-            
-            {/* Adding hover zoom effect with embedded CSS to ensure functionality without extra files */}
-            <style>{`
-                .product-card:hover .product-img {
-                    transform: scale(1.08);
-                }
-                .product-card:hover {
-                    transform: translateY(-5px);
-                    box-shadow: var(--shadow-lg);
-                }
-                .product-img-placeholder.show {
-                    display: flex !important;
-                }
-            `}</style>
         </div>
     );
 }

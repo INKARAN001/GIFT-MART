@@ -47,11 +47,11 @@ function PriceBreakdownCard({ hub, quote, quoteError, quoteBusy, subtotalRounded
       {showFirstFetchLoading && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.35rem 0 0.75rem' }} aria-live="polite">
           <span className="gm-spinner" style={{ width: 22, height: 22, borderWidth: 2 }} aria-hidden />
-          <span style={{ color: '#64748b', fontSize: '0.9rem' }}>Calculating shipping and total…</span>
+          <span style={{ color: 'var(--gm-ink-3)', fontSize: '0.9rem' }}>Calculating shipping and total…</span>
         </div>
       )}
       {showRefetchHint && (
-        <p style={{ margin: '0 0 0.65rem', fontSize: '0.82rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+        <p style={{ margin: '0 0 0.65rem', fontSize: '0.82rem', color: 'var(--gm-ink-3)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
           <span className="gm-spinner" style={{ width: 16, height: 16, borderWidth: 2 }} aria-hidden />
           Updating totals…
         </p>
@@ -67,7 +67,7 @@ function PriceBreakdownCard({ hub, quote, quoteError, quoteBusy, subtotalRounded
             background: 'rgba(234, 179, 8, 0.12)',
             border: '1px solid rgba(234, 179, 8, 0.45)',
             fontSize: '0.85rem',
-            color: '#854d0e',
+            color: 'var(--gm-warn-ink)',
           }}
         >
           Estimated shipping applied — live driving route was unavailable; distance may use a fallback method.
@@ -89,24 +89,24 @@ function PriceBreakdownCard({ hub, quote, quoteError, quoteBusy, subtotalRounded
           <span style={{ textAlign: 'right' }}>
             {hasQuote && formatLkr(quote.shippingFee)}
             {showShippingPending && (
-              <span style={{ color: '#94a3b8', fontSize: '0.88rem', fontWeight: 500 }}>Pin or full address</span>
+              <span style={{ color: 'var(--gm-ink-4)', fontSize: '0.88rem', fontWeight: 500 }}>Pin or full address</span>
             )}
           </span>
         </li>
-        <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.85rem 0 0', marginTop: '0.5rem', borderTop: '2px solid #e2e8f0', fontWeight: 800, fontSize: '1.1rem' }}>
+        <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.85rem 0 0', marginTop: '0.5rem', borderTop: '2px solid var(--gm-line)', fontWeight: 800, fontSize: '1.1rem' }}>
           <span>Total</span>
           <span>
-            {hasQuote ? formatLkr(quote.grandTotalLkr) : <span style={{ color: '#94a3b8', fontWeight: 600, fontSize: '0.95rem' }}>—</span>}
+            {hasQuote ? formatLkr(quote.grandTotalLkr) : <span style={{ color: 'var(--gm-ink-4)', fontWeight: 600, fontSize: '0.95rem' }}>—</span>}
           </span>
         </li>
       </ul>
       {checkoutStep === 3 && intentLoading && quote && (
-        <p style={{ margin: '0.75rem 0 0', fontSize: '0.82rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <p style={{ margin: '0.75rem 0 0', fontSize: '0.82rem', color: 'var(--gm-ink-3)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span className="gm-spinner" style={{ width: 16, height: 16, borderWidth: 2 }} aria-hidden />
           Syncing payment amount…
         </p>
       )}
-      <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: '#94a3b8' }}>
+      <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--gm-ink-4)' }}>
         Shipping bands: under 15 km free; 15–100 km LKR 150; 100–200 LKR 300; 200–300 LKR 450; over 300 km LKR 550.
       </p>
     </section>
@@ -452,10 +452,10 @@ export default function Checkout() {
           style: {
             base: {
               fontSize: '16px',
-              color: '#334155',
+              color: 'var(--gm-ink-2)',
               fontFamily: '"Inter", sans-serif',
               '::placeholder': {
-                color: '#94a3b8',
+                color: 'var(--gm-ink-4)',
               },
             },
             invalid: {
@@ -737,7 +737,7 @@ export default function Checkout() {
       )}
 
       <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Checkout</h1>
-      <p style={{ color: '#64748b', marginBottom: '1.25rem', fontSize: '0.9rem' }}>
+      <p style={{ color: 'var(--gm-ink-3)', marginBottom: '1.25rem', fontSize: '0.9rem' }}>
         Step {checkoutStep} of 3 — Dispatch hub: <strong>{hub.label}</strong>. Merchandise fee is 2% of items; shipping is distance-based.
         {chargeInfo.currency === 'usd' && chargeInfo.amountMinor > 0 && checkoutStep === 3 && (
           <>
@@ -771,15 +771,15 @@ export default function Checkout() {
                     gap: '1rem',
                     alignItems: 'center',
                     padding: '0.75rem 0',
-                    borderBottom: '1px solid #f1f5f9',
+                    borderBottom: '1px solid var(--gm-line)',
                   }}
                 >
-                  <div style={{ width: 72, height: 72, borderRadius: 12, overflow: 'hidden', background: '#f1f5f9' }}>
-                    {img ? <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', background: '#f1f5f9', color: '#94a3b8', fontSize: '0.75rem' }}>No image</div>}
+                  <div style={{ width: 72, height: 72, borderRadius: 12, overflow: 'hidden', background: 'var(--gm-surface-3)' }}>
+                    {img ? <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', background: 'var(--gm-surface-3)', color: 'var(--gm-ink-4)', fontSize: '0.75rem' }}>No image</div>}
                   </div>
                   <div style={{ minWidth: 0 }}>
                     <p style={{ margin: 0, fontWeight: 700, fontSize: '0.95rem' }}>{name}</p>
-                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#64748b' }}>
+                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--gm-ink-3)' }}>
                       {formatLkr(price)} × {lineQty}
                     </p>
                   </div>
@@ -795,7 +795,7 @@ export default function Checkout() {
               alignItems: 'center',
               marginTop: '1rem',
               paddingTop: '1rem',
-              borderTop: '2px solid #e2e8f0',
+              borderTop: '2px solid var(--gm-line)',
               fontSize: '1.05rem',
               fontWeight: 800,
             }}
@@ -803,14 +803,14 @@ export default function Checkout() {
             <span>Items subtotal</span>
             <span>{formatLkr(subtotalRounded)}</span>
           </div>
-          <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+          <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-4)' }}>
             On the next step, totals update as you set your location or complete the address (items + 2% fee show right away; shipping when the server can compute distance).
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem', alignItems: 'center' }}>
             <button type="button" className="btn btn-primary" onClick={goToStep2}>
               Continue to address
             </button>
-            <Link to="/cart" style={{ color: '#64748b', fontWeight: 600 }}>Edit cart</Link>
+            <Link to="/cart" style={{ color: 'var(--gm-ink-3)', fontWeight: 600 }}>Edit cart</Link>
           </div>
         </section>
       )}
@@ -820,7 +820,7 @@ export default function Checkout() {
         <>
           <section className="gm-card-surface" style={{ marginBottom: '1.25rem' }}>
             <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 0.75rem' }}>Delivery location</h2>
-            <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem', color: 'var(--gm-ink-3)', lineHeight: 1.5 }}>
               {GOOGLE_MAPS_KEY ? (
                 <>
                   <strong>H</strong> is our hub in <strong>{hub.label}</strong>. Tap the map, drag the pin, or use <strong>Use my live location</strong>.
@@ -875,7 +875,7 @@ export default function Checkout() {
               {deliveryCoord && (
                 <button
                   type="button"
-                  style={{ padding: '0.5rem 1rem', borderRadius: 10, border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer' }}
+                  style={{ padding: '0.5rem 1rem', borderRadius: 10, border: '1px solid var(--gm-line)', background: 'var(--gm-surface)', cursor: 'pointer' }}
                   onClick={() => setDeliveryCoord(null)}
                 >
                   Clear location pin
@@ -886,7 +886,7 @@ export default function Checkout() {
 
           <section className="gm-card-surface" style={{ marginBottom: '1.25rem' }}>
             <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 1rem' }}>Delivery address</h2>
-            <p style={{ margin: '0 0 1rem', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.45 }}>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.82rem', color: 'var(--gm-ink-3)', lineHeight: 1.45 }}>
               Choose province (9) and district (25), then city — suggestions list major towns. Street uses common road name hints; you can type any address.
             </p>
             <SriLankaAddressFields shipping={shipping} setShipping={setShipping} idPrefix="checkout-addr" />
@@ -932,10 +932,10 @@ export default function Checkout() {
 
           <section className="gm-card-surface">
             <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 1rem' }}>Payment</h2>
-            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: '#64748b' }}>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: 'var(--gm-ink-3)' }}>
               Card only. Total includes items, 2% merchandise fee, and distance-based shipping.
             </p>
-            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: '#64748b' }}>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: 'var(--gm-ink-3)' }}>
               Need help estimating amounts?{' '}
               <Link to="/amount-calculator" style={{ fontWeight: 600, color: 'var(--primary, #e84393)' }}>
                 Open amount calculator
@@ -946,13 +946,13 @@ export default function Checkout() {
               <div className="alert alert-danger" style={{ margin: '0.5rem 0' }}>{intentError}</div>
             )}
             {!STRIPE_PK && (
-              <p style={{ color: '#b45309', fontSize: '0.85rem' }}>
+              <p style={{ color: 'var(--gm-warn-ink)', fontSize: '0.85rem' }}>
                 Set <code>VITE_STRIPE_PUBLISHABLE_KEY</code> in <code>frontend/.env</code>.
               </p>
             )}
             {clientSecret && STRIPE_PK && (
               <div style={{ marginTop: '1rem', minHeight: intentLoading ? 120 : undefined }}>
-                <div ref={paymentMountRef} id="payment-element" style={{ padding: '0.85rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem', background: '#fff' }} />
+                <div ref={paymentMountRef} id="payment-element" style={{ padding: '0.85rem', border: '1px solid var(--gm-line-strong)', borderRadius: '0.5rem', background: 'var(--gm-surface)' }} />
               </div>
             )}
           </section>
@@ -987,7 +987,7 @@ export default function Checkout() {
             >
               {submitting ? 'Processing payment…' : 'Pay & place order'}
             </button>
-            <Link to="/cart" style={{ color: '#64748b', fontWeight: 600 }}>Edit cart</Link>
+            <Link to="/cart" style={{ color: 'var(--gm-ink-3)', fontWeight: 600 }}>Edit cart</Link>
           </div>
         </form>
       )}
