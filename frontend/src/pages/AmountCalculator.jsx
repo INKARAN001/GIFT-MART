@@ -161,11 +161,11 @@ export default function AmountCalculator() {
   return (
     <div style={{ maxWidth: 760, margin: '0 auto', padding: '2rem 1.25rem 4rem' }}>
       <h1 className="page-title" style={{ marginBottom: '0.4rem' }}>Amount Calculator</h1>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.9rem', color: '#64748b' }}>
+      <p style={{ margin: '0 0 1rem', fontSize: '0.9rem', color: 'var(--gm-ink-3)' }}>
         Calculate total from <strong>{hub.label}</strong> using distance + 2% merchandise fee before checkout.
       </p>
 
-      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid #e2e8f0', borderRadius: 16, padding: '1.25rem 1.5rem', marginBottom: '1rem' }}>
+      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid var(--gm-line)', borderRadius: 16, padding: '1.25rem 1.5rem', marginBottom: '1rem' }}>
         <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 0.75rem' }}>Delivery location</h2>
         {GOOGLE_MAPS_KEY ? (
           <LoadScript googleMapsApiKey={GOOGLE_MAPS_KEY}>
@@ -184,23 +184,23 @@ export default function AmountCalculator() {
             {geoBusy ? 'Locating...' : 'Use my live location'}
           </button>
           {deliveryCoord && (
-            <button type="button" style={{ padding: '0.5rem 1rem', borderRadius: 10, border: '1px solid #e2e8f0', background: '#fff' }} onClick={() => setDeliveryCoord(null)}>
+            <button type="button" style={{ padding: '0.5rem 1rem', borderRadius: 10, border: '1px solid var(--gm-line)', background: 'var(--gm-surface)' }} onClick={() => setDeliveryCoord(null)}>
               Clear pin
             </button>
           )}
         </div>
       </section>
 
-      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid #e2e8f0', borderRadius: 16, padding: '1.25rem 1.5rem', marginBottom: '1rem' }}>
+      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid var(--gm-line)', borderRadius: 16, padding: '1.25rem 1.5rem', marginBottom: '1rem' }}>
         <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 0.75rem' }}>Address</h2>
         <SriLankaAddressFields shipping={shipping} setShipping={setShipping} idPrefix="calc-addr" />
       </section>
 
-      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid #e2e8f0', borderRadius: 16, padding: '1.25rem 1.5rem' }}>
+      <section style={{ background: 'var(--card-bg, #fff)', border: '1px solid var(--gm-line)', borderRadius: 16, padding: '1.25rem 1.5rem' }}>
         <h2 style={{ fontSize: '1rem', fontWeight: 700, margin: '0 0 0.75rem' }}>Order summary</h2>
         {err && <div className="alert alert-danger" style={{ marginBottom: '0.75rem' }}>{err}</div>}
         {quote?.fallback && !err && (
-          <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem', color: '#854d0e', background: 'rgba(234, 179, 8, 0.12)', padding: '0.5rem 0.65rem', borderRadius: 8, border: '1px solid rgba(234, 179, 8, 0.35)' }}>
+          <p style={{ margin: '0 0 0.75rem', fontSize: '0.85rem', color: 'var(--gm-warn-ink)', background: 'rgba(234, 179, 8, 0.12)', padding: '0.5rem 0.65rem', borderRadius: 8, border: '1px solid rgba(234, 179, 8, 0.35)' }}>
             Estimated shipping — live driving route was unavailable; a fallback distance method was used.
           </p>
         )}
@@ -208,14 +208,14 @@ export default function AmountCalculator() {
           <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0' }}><span>Items subtotal</span><span>{formatLkr(quote?.subtotal ?? subtotalRounded)}</span></li>
           <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0' }}><span>Merchandise fee (2%)</span><span>{formatLkr(quote?.merchandiseFee ?? 0)}</span></li>
           <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0' }}><span>Shipping ({quote?.distanceKm != null ? `~${quote.distanceKm} km` : 'distance pending'} from {hub.label})</span><span>{formatLkr(quote?.shippingFee ?? 0)}</span></li>
-          <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0 0', marginTop: '0.5rem', borderTop: '1px solid #e2e8f0', fontWeight: 800, fontSize: '1.08rem' }}><span>Total</span><span>{formatLkr(quote?.grandTotalLkr ?? subtotalRounded)}</span></li>
+          <li style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0 0', marginTop: '0.5rem', borderTop: '1px solid var(--gm-line)', fontWeight: 800, fontSize: '1.08rem' }}><span>Total</span><span>{formatLkr(quote?.grandTotalLkr ?? subtotalRounded)}</span></li>
         </ul>
-        <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+        <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-3)' }}>
           Shipping bands: under 15 km free; 15-100 km LKR 150; 100-200 km LKR 300; 200-300 km LKR 450; over 300 km LKR 550.
         </p>
         <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem' }}>
           <Link to="/checkout" className="btn-primary" style={{ textDecoration: 'none', padding: '0.65rem 1.25rem', borderRadius: 10, fontWeight: 700 }}>Proceed to checkout</Link>
-          <Link to="/cart" style={{ alignSelf: 'center', color: '#64748b', fontWeight: 600 }}>Back to cart</Link>
+          <Link to="/cart" style={{ alignSelf: 'center', color: 'var(--gm-ink-3)', fontWeight: 600 }}>Back to cart</Link>
         </div>
       </section>
     </div>

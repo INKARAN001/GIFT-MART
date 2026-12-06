@@ -6,6 +6,9 @@ import com.giftmart.document.User;
 import com.giftmart.repository.CategoryRepository;
 import com.giftmart.repository.ProductRepository;
 import com.giftmart.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -15,6 +18,18 @@ import java.util.ArrayList;
 // this runs when the app starts and creates default data if database is empty
 @Component
 public class SeedRunner implements CommandLineRunner {
+
+    private static final Logger log = LoggerFactory.getLogger(SeedRunner.class);
+
+    /** Old hard-coded default; an admin still using it gets a loud warning at startup. */
+    private static final String INSECURE_DEFAULT_PASSWORD = "admin123";
+
+    // Set ADMIN_EMAIL / ADMIN_PASSWORD (env vars) to have an admin account created on first start.
+    @Value("${app.admin.email:admin@giftmart.com}")
+    private String adminEmail;
+
+    @Value("${app.admin.password:}")
+    private String adminPassword;
 
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
@@ -29,18 +44,44 @@ public class SeedRunner implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Creates the admin account only when ADMIN_PASSWORD is configured (never a built-in default),
+     * and never logs the password.
+     */
+    private void seedAdmin() {
+        String email = adminEmail == null ? "" : adminEmail.trim().toLowerCase();
+        if (email.isEmpty()) {
+            return;
+        }
+        var existing = userRepository.findByEmail(email);
+        if (existing.isPresent()) {
+            String hash = existing.get().getPassword();
+            if (hash != null && passwordEncoder.matches(INSECURE_DEFAULT_PASSWORD, hash)) {
+                log.warn("SECURITY: admin account {} still uses the old default password. Change it now "
+                        + "(Profile → Change password) — anyone who knows the default can sign in as admin.", email);
+            }
+            return;
+        }
+        if (adminPassword == null || adminPassword.isBlank()) {
+            log.info("No admin account seeded: set ADMIN_PASSWORD (and optionally ADMIN_EMAIL) to create one on startup.");
+            return;
+        }
+        if (adminPassword.length() < 10 || INSECURE_DEFAULT_PASSWORD.equals(adminPassword)) {
+            log.warn("No admin account seeded: ADMIN_PASSWORD must be at least 10 characters and not the old default.");
+            return;
+        }
+        User admin = new User();
+        admin.setEmail(email);
+        admin.setPassword(passwordEncoder.encode(adminPassword));
+        admin.setName("Admin");
+        admin.setRole("admin");
+        userRepository.save(admin);
+        log.info("Admin account created for {} (password taken from ADMIN_PASSWORD).", email);
+    }
+
     @Override
     public void run(String... args) {
-        // create admin user if not exists
-        if (userRepository.findByEmail("admin@giftmart.com").isEmpty()) {
-            User admin = new User();
-            admin.setEmail("admin@giftmart.com");
-            admin.setPassword(passwordEncoder.encode("admin123"));
-            admin.setName("Admin");
-            admin.setRole("admin");
-            userRepository.save(admin);
-            System.out.println("Admin user created: admin@giftmart.com / admin123");
-        }
+        seedAdmin();
 
         // default categories (names must match product.category strings)
         if (categoryRepository.count() == 0) {

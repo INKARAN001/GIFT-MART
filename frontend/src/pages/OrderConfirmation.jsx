@@ -73,7 +73,7 @@ export default function OrderConfirmation() {
           marginBottom: '1.5rem',
         }}
       >
-        <h1 className="page-title" style={{ margin: '0 0 0.35rem', fontSize: '1.35rem' }}>Thank you!</h1>
+        <h1 className="page-title" style={{ margin: '0 0 0.35rem', fontSize: '1.35rem', color: '#064e3b' }}>Thank you!</h1>
         <p style={{ margin: 0, color: '#065f46', fontSize: '0.95rem' }}>
           Your order <strong>#{String(oid).slice(0, 8)}</strong> is confirmed. A confirmation has been recorded in your account.
         </p>
@@ -84,7 +84,7 @@ export default function OrderConfirmation() {
           background: 'var(--card-bg, #fff)',
           borderRadius: 16,
           padding: '1.25rem 1.5rem',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--gm-line)',
           marginBottom: '1rem',
         }}
       >
@@ -97,7 +97,7 @@ export default function OrderConfirmation() {
             <strong>Tracking:</strong> {order.trackingNumber}
           </p>
         )}
-        <p style={{ margin: '0.75rem 0 0.25rem', fontSize: '0.8rem', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <p style={{ margin: '0.75rem 0 0.25rem', fontSize: '0.8rem', color: 'var(--gm-ink-3)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
           Ship to
         </p>
         <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.5 }}>
@@ -110,7 +110,7 @@ export default function OrderConfirmation() {
           background: 'var(--card-bg, #fff)',
           borderRadius: 16,
           padding: '1.25rem 1.5rem',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--gm-line)',
           marginBottom: '1rem',
         }}
       >
@@ -127,14 +127,14 @@ export default function OrderConfirmation() {
                 borderBottom: idx < lines.length - 1 ? '1px solid #f1f5f9' : 'none',
               }}
             >
-              <div style={{ width: 48, height: 48, borderRadius: 8, overflow: 'hidden', background: '#f1f5f9' }}>
+              <div style={{ width: 48, height: 48, borderRadius: 8, overflow: 'hidden', background: 'var(--gm-surface-3)' }}>
                 {line.image ? (
                   <img src={getImageSrc(line.image)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : null}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ margin: 0, fontWeight: 600, fontSize: '0.9rem' }}>{line.productName}</p>
-                <p style={{ margin: '0.15rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+                <p style={{ margin: '0.15rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-3)' }}>
                   {line.quantity} × {formatLkr(line.unitPrice)}
                 </p>
               </div>
@@ -143,7 +143,7 @@ export default function OrderConfirmation() {
           ))}
         </ul>
         {(order.subtotal != null && order.subtotal > 0) && (
-          <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.75rem' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--gm-ink-3)', marginTop: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.2rem 0' }}>
               <span>Items</span>
               <span>{formatLkr(order.subtotal)}</span>
@@ -162,11 +162,11 @@ export default function OrderConfirmation() {
             )}
           </div>
         )}
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--gm-line)' }}>
           <span style={{ fontWeight: 700 }}>Total</span>
           <span style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--gold-muted, #5F9EA0)' }}>{formatLkr(order.total)}</span>
         </div>
-        <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+        <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-3)' }}>
           Payment: {(order.paymentMethod || 'card').toUpperCase()} · {order.paymentStatus || '—'}
         </p>
       </section>
@@ -175,7 +175,7 @@ export default function OrderConfirmation() {
         <Link to="/profile" state={{ ordersTab: true }} className="btn-primary" style={{ textDecoration: 'none', padding: '0.65rem 1.25rem', borderRadius: 10, fontWeight: 700 }}>
           View my orders
         </Link>
-        <Link to="/products" style={{ alignSelf: 'center', fontWeight: 600, color: '#64748b' }}>
+        <Link to="/products" style={{ alignSelf: 'center', fontWeight: 600, color: 'var(--gm-ink-3)' }}>
           Continue shopping
         </Link>
       </div>

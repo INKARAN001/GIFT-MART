@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import api from '../api/api';
 import ProductSearchBar from '../components/product/ProductSearchBar';
 import ProductFilterPanel from '../components/product/ProductFilterPanel';
@@ -8,23 +8,14 @@ import EmptyResultsState from '../components/product/EmptyResultsState';
 import ResultsSummary from '../components/product/ResultsSummary';
 import Pagination from '../components/product/Pagination';
 import { mockProducts } from '../data/mockProducts';
-import { filterMockProducts } from '../utils/productFilters';
+import { filterMockProducts, PRICE_FILTER_MAX } from '../utils/productFilters';
 import { displayCategoryLabel } from '../utils/categoryLabel';
 
 const PAGE_SIZE = 12;
 
 function ProductGridSkeleton({ count = 8 }) {
     return (
-        <div
-            style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-                gap: '2rem',
-                width: '100%',
-                marginBottom: '4rem',
-            }}
-            aria-hidden
-        >
+        <div className="gm-product-grid" aria-hidden>
             {Array.from({ length: count }, (_, i) => (
                 <div
                     key={i}
@@ -59,13 +50,21 @@ export default function Products() {
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [expandedProductId, setExpandedProductId] = useState(null);
-    const [searchTerm, setSearchTerm] = useState('');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const urlQuery = searchParams.get('q') || '';
+    const [searchTerm, setSearchTerm] = useState(urlQuery);
     const [filters, setFilters] = useState({
         categories: [],
         customizableOnly: false,
-        maxPrice: 10000
+        maxPrice: PRICE_FILTER_MAX
     });
     const [shopCategories, setShopCategories] = useState([]);
+    const [categoriesLoaded, setCategoriesLoaded] = useState(false);
+
+    // Navbar search navigates here with ?q=… — keep the search box in sync with the URL
+    useEffect(() => {
+        if (urlQuery) setSearchTerm(urlQuery);
+    }, [urlQuery]);
 
     useEffect(() => {
         let cancelled = false;
@@ -75,18 +74,28 @@ export default function Products() {
                 if (!cancelled && Array.isArray(res.data)) setShopCategories(res.data);
             } catch {
                 if (!cancelled) setShopCategories([]);
+            } finally {
+                if (!cancelled) setCategoriesLoaded(true);
             }
         })();
         return () => { cancelled = true; };
     }, []);
 
-    const handleSearchChange = (term) => setSearchTerm(term);
+    const handleSearchChange = (term) => {
+        setSearchTerm(term);
+        // Once the user edits the search box, drop the stale ?q= from the URL
+        if (searchParams.has('q')) {
+            const next = new URLSearchParams(searchParams);
+            next.delete('q');
+            setSearchParams(next, { replace: true });
+        }
+    };
     
     const handleFilterChange = (newFilters) => setFilters(newFilters);
     
     const handleClearFilters = () => {
-        setSearchTerm('');
-        setFilters({ categories: [], customizableOnly: false, maxPrice: 10000 });
+        handleSearchChange('');
+        setFilters({ categories: [], customizableOnly: false, maxPrice: PRICE_FILTER_MAX });
     };
 
     // Live backend connection using the dynamic MongoDB filters
@@ -108,7 +117,7 @@ export default function Products() {
                     params.append('customizable', true);
                 }
                 
-                if (filters.maxPrice != null) {
+                if (filters.maxPrice != null && filters.maxPrice < PRICE_FILTER_MAX) {
                     params.append('maxPrice', filters.maxPrice);
                 }
                 
@@ -192,9 +201,9 @@ export default function Products() {
                     marginBottom: '32px', 
                     flexWrap: 'wrap' 
                 }}>
-                    {shopCategories.length === 0 ? (
+                    {!categoriesLoaded ? (
                         <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading collections…</span>
-                    ) : (
+                    ) : shopCategories.length === 0 ? null : (
                         shopCategories.map((cat) => (
                             <Link
                                 key={cat.id || cat._id || cat.slug}

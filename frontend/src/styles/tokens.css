@@ -1,0 +1,37 @@
+/* ──────────────────────────────────────────────────────────────
+   Semantic color tokens for component styles (inline styles and CSS).
+   Light values match the original hard-coded palette; dark values
+   are applied when <html> has the `dark` class.
+   Use these instead of raw hex values so both themes stay readable.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --gm-surface: #ffffff;      /* cards, panels */
+  --gm-surface-2: #f8fafc;    /* subtle panels, gradients */
+  --gm-surface-3: #f1f5f9;    /* image wells, chips */
+  --gm-line: #e2e8f0;         /* borders / dividers */
+  --gm-line-strong: #cbd5e1;
+  --gm-ink: #0f172a;          /* headings, strong text */
+  --gm-ink-2: #334155;        /* body text */
+  --gm-ink-3: #64748b;        /* secondary text */
+  --gm-ink-4: #94a3b8;        /* hints, icons */
+  --card-bg: #ffffff;
+  --surface-light: #f8fafc;
+  --gm-warn-ink: #854d0e;     /* text on amber-tinted / surface backgrounds */
+  --gm-success-ink: #0f766e;  /* text on teal-tinted / surface backgrounds */
+}
+
+html.dark {
+  --gm-surface: #22272d;
+  --gm-surface-2: #1d2126;
+  --gm-surface-3: #2a3037;
+  --gm-line: rgba(255, 255, 255, 0.12);
+  --gm-line-strong: rgba(255, 255, 255, 0.2);
+  --gm-ink: #eef0f2;
+  --gm-ink-2: #cdd2d8;
+  --gm-ink-3: #a3aab2;
+  --gm-ink-4: #868d95;
+  --card-bg: #22272d;
+  --surface-light: #22272d;
+  --gm-warn-ink: #fcd34d;
+  --gm-success-ink: #5eead4;
+}

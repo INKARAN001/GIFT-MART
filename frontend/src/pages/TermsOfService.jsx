@@ -113,8 +113,8 @@ export default function TermsOfService() {
               <span className="material-symbols-outlined text-primary shrink-0">mail</span>
               <div>
                 <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 block">Email</span>
-                <a href="mailto:support@giftmart.com" className="font-medium text-primary hover:underline">
-                  support@giftmart.com
+                <a href="mailto:contact@giftmart.com" className="font-medium text-primary hover:underline">
+                  contact@giftmart.com
                 </a>
               </div>
             </li>

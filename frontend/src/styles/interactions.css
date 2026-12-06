@@ -1,0 +1,135 @@
+/* ──────────────────────────────────────────────────────────────
+   Shared interaction layer: motion, feedback and focus states.
+   Loaded after index.css so it can refine existing components.
+   ────────────────────────────────────────────────────────────── */
+
+/* Page enter transition (Layout keys <main> content by route) */
+@keyframes gm-page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.gm-page-enter {
+  animation: gm-page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal — elements with [data-reveal] fade up once visible.
+   Only hidden after useRevealOnScroll adds .gm-reveal-ready, so content
+   never stays invisible if JS / IntersectionObserver is unavailable. */
+.gm-reveal-ready [data-reveal] {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.gm-reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Cart badge pops when the count changes */
+@keyframes gm-badge-pop {
+  0%   { transform: scale(0.4); }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.gm-badge-pop {
+  animation: gm-badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tactile press feedback on buttons and button-like links */
+button:not(:disabled),
+.btn-primary,
+.btn-secondary,
+.category-link-btn,
+.product-card-add-cart {
+  transition-property: transform, background-color, color, box-shadow, border-color, opacity;
+  transition-duration: 0.18s;
+}
+button:not(:disabled):active,
+a.btn-primary:active,
+a.btn-secondary:active,
+.category-link-btn:active {
+  transform: scale(0.97);
+}
+.product-card-add-cart:not(:disabled):hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px -8px rgba(95, 158, 160, 0.7);
+}
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+:where(a, button, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+  outline: 2px solid #5F9EA0;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Product cards: smoother lift */
+.product-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.2s ease !important;
+  will-change: transform;
+}
+.product-card .product-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg) !important;
+}
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+/* Shown when a product image fails to load (ProductCard onError) */
+.product-img-placeholder.show {
+  display: flex !important;
+}
+/* Touch screens have no hover: avoid "stuck" lifted cards after a tap */
+@media (hover: none) {
+  .product-card:hover { transform: none; }
+  .product-card:hover .product-img { transform: none; }
+}
+
+/* Feature strip cards on the home page */
+.gm-feature-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.gm-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -20px rgba(26, 37, 47, 0.35);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .gm-reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Product grid: 2 columns on phones, auto-fill wider cards from tablets up */
+.gm-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  width: 100%;
+  margin-bottom: 4rem;
+}
+.gm-product-grid > * { min-width: 0; display: grid; }
+@media (min-width: 640px) {
+  .gm-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+}
+/* Compact product cards on phones (card uses inline styles, hence !important) */
+@media (max-width: 639px) {
+  .gm-product-grid .product-card-body { padding: 12px !important; }
+  .gm-product-grid .product-card-body h3 { font-size: 0.95rem !important; margin-bottom: 6px !important; }
+  .gm-product-grid .product-card-body > span:first-child { font-size: 0.7rem !important; margin-bottom: 4px !important; }
+  .gm-product-grid .product-card-add-cart { padding: 8px 6px !important; font-size: 0.75rem !important; }
+  .gm-product-grid .product-card .overlay-badge { top: 8px !important; left: 8px !important; transform: scale(0.85); transform-origin: top left; }
+  .gm-product-grid .product-card-badge { top: 8px !important; right: 8px !important; font-size: 0.6rem !important; padding: 3px 6px !important; }
+}

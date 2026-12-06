@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../api/api';
 import { useAuth } from '../context/AuthContext';
@@ -23,7 +23,15 @@ export default function ProductDetail() {
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
     const [quantity, setQuantity] = useState(1);
-    const [cartAddedMsg, setCartAddedMsg] = useState('');
+    // Inline feedback for cart / wishlist actions (replaces browser alert pop-ups)
+    const [notice, setNotice] = useState(null); // { text, tone: 'success' | 'error' }
+    const noticeTimerRef = useRef(null);
+    const showNotice = (text, tone = 'success') => {
+        window.clearTimeout(noticeTimerRef.current);
+        setNotice({ text, tone });
+        noticeTimerRef.current = window.setTimeout(() => setNotice(null), 5000);
+    };
+    useEffect(() => () => window.clearTimeout(noticeTimerRef.current), []);
     const [myReview, setMyReview] = useState(null);
     /** False until /reviews/me/product/:id returns (logged-in users only). */
     const [reviewMeLoaded, setReviewMeLoaded] = useState(false);
@@ -123,23 +131,18 @@ export default function ProductDetail() {
 
     const handleAddToCart = async () => {
         if (!p || !productId) return;
-        setCartAddedMsg('');
+        setNotice(null);
         const r = await addToCart(buildCartPayload(), quantity);
         if (r.ok) {
-            setCartAddedMsg(
-                quantity > 1
-                    ? `Added ${quantity} items to your cart.`
-                    : 'Added to your cart.'
-            );
-            window.setTimeout(() => setCartAddedMsg(''), 5000);
-        } else alert(r.message || 'Could not add to cart');
+            showNotice(quantity > 1 ? `Added ${quantity} items to your cart.` : 'Added to your cart.');
+        } else showNotice(r.message || 'Could not add to cart', 'error');
     };
 
     const handleBuyNow = async () => {
         if (!p || !productId) return;
         const r = await addToCart(buildCartPayload(), quantity);
         if (r.ok) navigate('/cart');
-        else alert(r.message || 'Could not add to cart');
+        else showNotice(r.message || 'Could not add to cart', 'error');
     };
 
     const handleWishlist = async () => {
@@ -154,8 +157,8 @@ export default function ProductDetail() {
             body: JSON.stringify({ productId })
         });
         const data = await jsonFromResponse(r, {});
-        if (r.ok) alert('Saved to your wishlist.');
-        else alert(data?.message || 'Could not save');
+        if (r.ok) showNotice('Saved to your wishlist.');
+        else showNotice(data?.message || 'Could not save to your wishlist.', 'error');
     };
 
     const displayReviews = reviews;
@@ -284,9 +287,13 @@ export default function ProductDetail() {
                         </section>
 
                         <section className="pd-section-actions">
-                            {cartAddedMsg ? (
-                                <div role="status" aria-live="polite" className="pd-cart-toast pd-cart-toast--figma">
-                                    {cartAddedMsg}
+                            {notice ? (
+                                <div
+                                    role={notice.tone === 'error' ? 'alert' : 'status'}
+                                    aria-live="polite"
+                                    className={`pd-cart-toast pd-cart-toast--figma${notice.tone === 'error' ? ' pd-cart-toast--error' : ''}`}
+                                >
+                                    {notice.text}
                                 </div>
                             ) : null}
 
@@ -333,7 +340,7 @@ export default function ProductDetail() {
                                 </p>
                             )}
                             {user && reviewMeLoaded && !myReview?.hasReview && myReview?.canReview && (
-                                <form onSubmit={submitReview} className="pd-review-form" style={{ marginBottom: '1.25rem', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.35)', background: 'rgba(255,255,255,0.6)' }}>
+                                <form onSubmit={submitReview} className="pd-review-form" style={{ marginBottom: '1.25rem', padding: '1rem', borderRadius: '12px', border: '1px solid var(--gm-line-strong)', background: 'var(--gm-surface-2)' }}>
                                     <p style={{ margin: '0 0 0.75rem', fontWeight: 700, fontSize: '0.9rem' }}>Write a review</p>
                                     <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '0.75rem' }} role="group" aria-label="Rating (1 to 5 stars)">
                                         {[1, 2, 3, 4, 5].map((n) => (
@@ -396,7 +403,7 @@ export default function ProductDetail() {
                                 </p>
                             )}
                             {user && !reviewMeLoaded && FEATURES.REVIEWS && (
-                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem', color: '#94a3b8' }}>Checking review eligibility…</p>
+                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--gm-ink-4)' }}>Checking review eligibility…</p>
                             )}
                             <ul className="pd-reviews-list">
                                 {displayReviews.length === 0 ? (

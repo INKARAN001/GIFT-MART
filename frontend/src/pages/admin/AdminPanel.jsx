@@ -963,10 +963,7 @@ export default function AdminPanel() {
 
                     <div className="sidebar-nav-tools">
                         <p style={{ padding: '0 1rem', fontSize: '0.625rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', marginBottom: '0.5rem' }}>Internal Tools</p>
-                        <button className="nav-item" onClick={() => alert('Reports Under Construction')}>
-                            <span className="material-symbols-outlined">analytics</span> Reports
-                        </button>
-                        <button className="nav-item" onClick={() => navigate('/')}>
+                        <button type="button" className="nav-item" onClick={() => navigate('/')}>
                             <span className="material-symbols-outlined">rocket_launch</span> Back to Store
                         </button>
                     </div>

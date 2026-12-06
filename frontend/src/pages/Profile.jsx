@@ -235,7 +235,7 @@ export default function Profile() {
         display: 'flex',
         gap: '0.5rem',
         marginBottom: '1.5rem',
-        background: 'var(--card-bg, #f5f5f5)',
+        background: 'var(--gm-surface-3)',
         padding: '0.35rem',
         borderRadius: '10px'
       }}>
@@ -271,7 +271,7 @@ export default function Profile() {
           background: 'var(--card-bg, #fff)',
           borderRadius: '16px',
           padding: '1.5rem',
-          boxShadow: '0 2px 12px rgba(0,0,0,0.07)'
+          boxShadow: 'var(--shadow-sm)'
         }}>
           {saved && <div className="alert alert-success" style={{ marginBottom: '1rem' }}>✅ Profile updated successfully.</div>}
           <form onSubmit={handleSubmit}>
@@ -301,7 +301,7 @@ export default function Profile() {
             <h3 style={{ fontSize: '0.95rem', fontWeight: 700, margin: '1.25rem 0 0.75rem', color: 'var(--text-muted, #555)' }}>
               📍 Delivery Address
             </h3>
-            <p style={{ margin: '0 0 0.85rem', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.45 }}>
+            <p style={{ margin: '0 0 0.85rem', fontSize: '0.82rem', color: 'var(--gm-ink-3)', lineHeight: 1.45 }}>
               Province (9) and district (25) lists match Sri Lanka; city suggests major towns. Street field includes common road name hints.
             </p>
             <SriLankaAddressFields
@@ -389,7 +389,7 @@ export default function Profile() {
           background: 'var(--card-bg, #fff)',
           borderRadius: '16px',
           padding: '1.5rem',
-          boxShadow: '0 2px 12px rgba(0,0,0,0.07)'
+          boxShadow: 'var(--shadow-sm)'
         }}>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: 0, marginBottom: '0.75rem' }}>Order history</h2>
           <p style={{ color: 'var(--text-muted, #888)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>
@@ -442,8 +442,8 @@ export default function Profile() {
                       justifyContent: 'space-between',
                       gap: '0.75rem',
                       padding: '1rem 1.15rem',
-                      background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
-                      borderBottom: '1px solid var(--border-color, #e2e8f0)'
+                      background: 'linear-gradient(135deg, var(--gm-surface-2) 0%, var(--gm-surface-3) 100%)',
+                      borderBottom: '1px solid var(--border-color, var(--gm-line))'
                     }}>
                       <div>
                         <p style={{ margin: 0, fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-primary, #0f172a)' }}>
@@ -453,7 +453,7 @@ export default function Profile() {
                       </div>
                       <div style={{ textAlign: 'right' }}>
                         <p style={{ margin: 0, fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold-muted, #5F9EA0)' }}>{formatLkr(order.total)}</p>
-                        <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: '#64748b' }}>
+                        <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: 'var(--gm-ink-3)' }}>
                           {method} · {payStatus}
                         </p>
                         <p style={{ margin: '0.45rem 0 0' }}>
@@ -462,7 +462,7 @@ export default function Profile() {
                           </span>
                         </p>
                         {order.trackingNumber && (
-                          <p style={{ margin: '0.15rem 0 0', fontSize: '0.72rem', color: '#64748b' }}>
+                          <p style={{ margin: '0.15rem 0 0', fontSize: '0.72rem', color: 'var(--gm-ink-3)' }}>
                             Tracking: {order.trackingNumber}
                           </p>
                         )}
@@ -483,7 +483,7 @@ export default function Profile() {
                               borderBottom: idx < lines.length - 1 ? '1px solid #f1f5f9' : 'none'
                             }}
                           >
-                            <div style={{ width: 56, height: 56, borderRadius: '10px', overflow: 'hidden', background: '#f1f5f9', flexShrink: 0 }}>
+                            <div style={{ width: 56, height: 56, borderRadius: '10px', overflow: 'hidden', background: 'var(--gm-surface-3)', flexShrink: 0 }}>
                               {src ? (
                                 <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                               ) : null}
@@ -495,11 +495,11 @@ export default function Profile() {
                               >
                                 {line.productName || 'Product'}
                               </Link>
-                              <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+                              <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-3)' }}>
                                 {line.quantity} × {formatLkr(line.unitPrice)}
                               </p>
                             </div>
-                            <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a' }}>{formatLkr(line.lineTotal)}</span>
+                            <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--gm-ink)' }}>{formatLkr(line.lineTotal)}</span>
                           </li>
                         );
                       })}
@@ -518,7 +518,7 @@ export default function Profile() {
           background: 'var(--card-bg, #fff)',
           borderRadius: '16px',
           padding: '1.5rem',
-          boxShadow: '0 2px 12px rgba(0,0,0,0.07)'
+          boxShadow: 'var(--shadow-sm)'
         }}>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', marginTop: 0 }}>🔒 Change Password</h2>
           <p style={{ color: 'var(--text-muted, #888)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>

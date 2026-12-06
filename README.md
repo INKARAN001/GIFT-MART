@@ -127,19 +127,18 @@ Gift Mart provides:
 | **Axios** | 1.x | HTTP client |
 | **Stripe.js** | 9.x | Payment processing UI |
 | **Google Maps API** | Latest | Order tracking & shipping |
-| **Swiper** | 12.x | Image carousels |
 | **jsPDF** | 4.x | PDF invoice generation |
 
 ### **Backend**
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| **Java** | 17+ | Language |
-| **Spring Boot** | 3.2 | Framework |
+| **Java** | 25+ | Language |
+| **Spring Boot** | 3.5 | Framework |
 | **Spring Security** | - | JWT authentication |
 | **Spring Data MongoDB** | - | Database ORM |
 | **Spring Mail** | - | Email notifications |
 | **Stripe Java SDK** | Latest | Payment processing |
-| **Maven** | 3.6+ | Dependency management |
+| **Maven** | 3.6.3+ | Dependency management |
 
 ### **Database & Services**
 | Service | Purpose |
@@ -254,8 +253,8 @@ GIFT-MART/
 
 ### System Requirements
 - **Node.js** 16.x or higher (for frontend)
-- **Java** 17 or higher (for backend)
-- **Maven** 3.6 or higher (for backend)
+- **Java** 25 or higher (for backend)
+- **Maven** 3.6.3 or higher (for backend)
 - **MongoDB** 5.0+ (local or Atlas cloud)
 - **Git** for version control
 
@@ -318,7 +317,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The frontend will start at **http://localhost:5173**
+The frontend will start at **http://localhost:3000**
 
 ---
 
@@ -399,13 +398,12 @@ cd frontend
 npm run dev
 ```
 
-Then open **http://localhost:5173** in your browser.
+Then open **http://localhost:3000** in your browser.
 
 ### Test Credentials
 
 **Admin Account:**
-- Email: `admin@giftmart.com`
-- Password: `admin123`
+- Set `ADMIN_PASSWORD` (min. 10 characters) and optionally `ADMIN_EMAIL` (default `admin@giftmart.com`) in the backend environment before first start; the admin account is created from them. There is no built-in default password.
 
 **Stripe Test Cards:**
 - Success: `4242 4242 4242 4242`

@@ -1,0 +1,73 @@
+/* ──────────────────────────────────────────────────────────────
+   Dark theme. Activated by `html.dark` (see index.html + useTheme).
+   Most pages are styled through the CSS variables in index.css, so
+   re-pointing them here themes the bulk of the site; the rules
+   below patch components that hard-code light colors.
+   ────────────────────────────────────────────────────────────── */
+
+html.dark {
+  color-scheme: dark;
+
+  --page-gold: #1d2126;
+  --page-gold-light: #22272d;
+  --page-gold-soft: #2a3037;
+  --page-gold-warm: #2f363e;
+  --cream: #2a3037;
+  --cream-dark: #3a414a;
+  --warm-white: #1b1f24;
+
+  --gold: #9aa0a6;
+  --gold-light: #9aa0a6;
+  --gold-warm: #3a414a;
+  --gold-muted: #8BC1C3;
+  --gold-glow: rgba(139, 193, 195, 0.18);
+
+  --primary-light: #9fd0d2;
+  --accent: #9aa0a6;
+
+  --text-primary: #e8eaed;
+  --text-secondary: #c3c7cc;
+  --text-muted: #9aa0a6;
+  --bg-primary: #15181c;
+  --bg-secondary: #1d2126;
+  --bg-tertiary: #2a3037;
+  --surface-light: #22272d;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(255, 255, 255, 0.06);
+
+  --success: #4ade80;
+  --error: #f87171;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+html.dark body {
+  background: #15181c;
+  color: var(--text-primary);
+}
+
+/* Form fields */
+html.dark .form-control,
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.bg-transparent),
+html.dark select,
+html.dark textarea {
+  background-color: #1b1f24;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7c838b;
+}
+
+/* Theme toggle icon spin-in */
+@keyframes gm-theme-spin {
+  from { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.gm-theme-icon {
+  animation: gm-theme-spin 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

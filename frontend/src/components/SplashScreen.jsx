@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import AnimatedClock from './AnimatedClock';
 import '../styles/splash.css';
 
@@ -6,11 +6,11 @@ import '../styles/splash.css';
 const PHRASE = 'INT Gift Mart';
 
 // Total time the splash is visible before fading out (ms)
-const TOTAL_DURATION = 4200;
+const TOTAL_DURATION = 2000;
 // Delay before the fade-out starts (after bar is full)
-const FADEOUT_DELAY = 600;
+const FADEOUT_DELAY = 250;
 // How long each letter takes to appear (staggered)
-const LETTER_INTERVAL = 90; // ms between each letter reveal
+const LETTER_INTERVAL = 60; // ms between each letter reveal
 
 export default function SplashScreen({ onDone }) {
     const [visibleCount, setVisibleCount] = useState(0);
@@ -18,6 +18,18 @@ export default function SplashScreen({ onDone }) {
     const [clockVisible, setClockVisible] = useState(false);
     const [exiting, setExiting] = useState(false);
     const rafRef = useRef(null);
+    const doneRef = useRef(false);
+    const finishTimerRef = useRef(null);
+    const onDoneRef = useRef(onDone);
+    onDoneRef.current = onDone;
+
+    // Fade out, then hand over to the app. Safe to call more than once (timer + skip).
+    const finish = useCallback(() => {
+        if (doneRef.current) return;
+        doneRef.current = true;
+        setExiting(true);
+        finishTimerRef.current = setTimeout(() => onDoneRef.current(), 500); // wait for fade-out transition
+    }, []);
 
     const letters = Array.from(PHRASE); // preserves spaces as elements
 
@@ -48,21 +60,28 @@ export default function SplashScreen({ onDone }) {
         }, letters.length * LETTER_INTERVAL + 100);
 
         // ── 4. Fade-out then call onDone ─────────────────
-        const exitTimer = setTimeout(() => {
-            setExiting(true);
-            setTimeout(onDone, 800); // wait for fade-out transition
-        }, TOTAL_DURATION + FADEOUT_DELAY);
+        const exitTimer = setTimeout(finish, TOTAL_DURATION + FADEOUT_DELAY);
+
+        // ── 5. Let visitors skip with any key ────────────
+        const onKey = () => finish();
+        window.addEventListener("keydown", onKey);
 
         return () => {
             clearInterval(letterTimer);
             cancelAnimationFrame(rafRef.current);
             clearTimeout(clockTimer);
             clearTimeout(exitTimer);
+            clearTimeout(finishTimerRef.current);
+            window.removeEventListener("keydown", onKey);
         };
-    }, [onDone]);
+    }, [finish]);
 
     return (
-        <div className={`splash-screen${exiting ? ' exiting' : ''}`}>
+        <div
+            className={`splash-screen${exiting ? ' exiting' : ''}`}
+            onClick={finish}
+            title="Click to skip"
+        >
 
             {/* ── Phrase with per-letter reveal ── */}
             <div className="splash-phrase" aria-label={PHRASE}>
