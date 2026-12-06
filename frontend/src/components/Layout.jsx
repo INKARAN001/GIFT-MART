@@ -21,7 +21,7 @@ export default function Layout() {
   return (
     <div
       // bg-fixed only from md up: fixed backgrounds are janky/ignored on mobile browsers
-      className="relative flex min-h-screen w-full flex-col overflow-x-hidden font-display text-slate-900 dark:text-slate-100 transition-colors duration-300 bg-center bg-no-repeat md:bg-fixed"
+      className="relative flex min-h-screen w-full flex-col overflow-x-clip font-display text-slate-900 dark:text-slate-100 transition-colors duration-300 bg-center bg-no-repeat md:bg-fixed"
       style={{
         backgroundImage: "url('/Untitled%20design.png')",
         backgroundSize: 'cover',

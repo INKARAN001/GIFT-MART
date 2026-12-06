@@ -133,3 +133,8 @@ a.btn-secondary:active,
   .gm-product-grid .product-card .overlay-badge { top: 8px !important; left: 8px !important; transform: scale(0.85); transform-origin: top left; }
   .gm-product-grid .product-card-badge { top: 8px !important; right: 8px !important; font-size: 0.6rem !important; padding: 3px 6px !important; }
 }
+
+/* Phones: product cards are narrow, so keep only the "Customizable" badge */
+@media (max-width: 639px) {
+  .gm-product-grid .product-card .overlay-badge { display: none; }
+}

@@ -84,7 +84,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
-              className={iconBtn}
+              className={`${iconBtn} hidden sm:inline-flex`}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
             >
@@ -170,6 +170,15 @@ export default function Navbar() {
             <NavLink to="/products" className={mobileLink} tabIndex={menuOpen ? 0 : -1}><span className="material-symbols-outlined" aria-hidden>storefront</span>Shop</NavLink>
             <NavLink to="/about-us" className={mobileLink} tabIndex={menuOpen ? 0 : -1}><span className="material-symbols-outlined" aria-hidden>info</span>About</NavLink>
             <NavLink to="/track-order" className={mobileLink} tabIndex={menuOpen ? 0 : -1}><span className="material-symbols-outlined" aria-hidden>local_shipping</span>Track order</NavLink>
+            <button
+              type="button"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={toggleTheme}
+              className="sm:hidden w-full flex items-center gap-3 rounded-xl px-4 py-3 text-base font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              <span className="material-symbols-outlined" aria-hidden>{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
             {user && (
               <>
                 <NavLink to="/wishlist" className={mobileLink} tabIndex={menuOpen ? 0 : -1}><span className="material-symbols-outlined" aria-hidden>favorite</span>Wishlist</NavLink>
