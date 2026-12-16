@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
@@ -9,7 +9,6 @@ const Profile = lazy(() => import('./pages/Profile'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const AdminPanel = lazy(() => import('./pages/admin/AdminPanel'));
-import SplashScreen from './components/SplashScreen';
 const CategoryProductsPage = lazy(() => import('./pages/CategoryProductsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Cart = lazy(() => import('./pages/Cart'));
@@ -68,18 +67,6 @@ function ScrollToTopOnRouteChange() {
 }
 
 export default function App() {
-  // Show splash once per browser session
-  const [splash, setSplash] = useState(
-    () => !sessionStorage.getItem('splashShown')
-  );
-
-  function handleSplashDone() {
-    sessionStorage.setItem('splashShown', '1');
-    setSplash(false);
-  }
-
-  if (splash) return <SplashScreen onDone={handleSplashDone} />;
-
   return (
     <>
       <ScrollToTopOnRouteChange />
@@ -120,6 +107,7 @@ export default function App() {
               {FEATURES.REMINDERS ? <Reminders /> : <Navigate to="/profile" replace />}
             </ProtectedRoute>
           } />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         {/* Admin — full-screen, no Navbar */}
@@ -130,8 +118,6 @@ export default function App() {
           <AdminRoute><AdminPanel /></AdminRoute>
         } />
 
-        {/* Unknown routes → animated 404 */}
-        <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
     </>

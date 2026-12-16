@@ -164,7 +164,7 @@ export default function OrderConfirmation() {
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--gm-line)' }}>
           <span style={{ fontWeight: 700 }}>Total</span>
-          <span style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--gold-muted, #5F9EA0)' }}>{formatLkr(order.total)}</span>
+          <span style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--gold-muted, var(--gm-brand-ink))' }}>{formatLkr(order.total)}</span>
         </div>
         <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--gm-ink-3)' }}>
           Payment: {(order.paymentMethod || 'card').toUpperCase()} · {order.paymentStatus || '—'}

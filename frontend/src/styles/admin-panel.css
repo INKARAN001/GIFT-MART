@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
 
 .admin-container {
-    font-family: 'Public Sans', sans-serif;
+    font-family: 'Anek Latin Variable', system-ui, sans-serif;
     background-color: #f8fafc;
     color: #111827;
     min-height: 100vh;
@@ -55,11 +53,11 @@
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 0.75rem;
-    background-color: #5F9EA0;
+    background-color: var(--gm-brand);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 15px -3px rgba(95, 158, 160, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(15, 76, 99, 0.2);
 }
 
 .sidebar-logo span {
@@ -115,7 +113,7 @@
 }
 
 .nav-item.active {
-    background-color: #5F9EA0;
+    background-color: var(--gm-brand);
     color: white;
 }
 
@@ -219,7 +217,7 @@
 }
 
 .search-input:focus {
-    outline: 2px solid rgba(95, 158, 160, 0.2);
+    outline: 2px solid rgba(15, 76, 99, 0.2);
 }
 
 .header-actions {
@@ -386,7 +384,7 @@
     background: #fafafa;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: #5F9EA0;
+    color: var(--gm-brand-ink);
     cursor: pointer;
     font-family: inherit;
     transition: background-color 0.15s;
@@ -436,7 +434,7 @@
 }
 
 .text-primary {
-    color: #5F9EA0;
+    color: var(--gm-brand-ink);
 }
 
 .hero-text {
@@ -453,14 +451,14 @@
 }
 
 .btn-primary {
-    background-color: #5F9EA0;
+    background-color: var(--gm-brand);
     color: white;
     font-weight: 700;
     padding: 0.75rem 2rem;
     border-radius: 0.75rem;
     border: none;
     cursor: pointer;
-    box-shadow: 0 10px 15px -3px rgba(95, 158, 160, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(15, 76, 99, 0.2);
     transition: opacity 0.2s;
 }
 
@@ -551,8 +549,8 @@
 }
 
 .stat-icon.orange {
-    background-color: rgba(95, 158, 160, 0.12);
-    color: #5F9EA0;
+    background-color: rgba(15, 76, 99, 0.12);
+    color: var(--gm-brand-ink);
 }
 
 /* Forms */
@@ -596,7 +594,7 @@
 .admin-select:focus,
 .admin-textarea:focus {
     outline: none;
-    border-color: #5F9EA0;
+    border-color: var(--gm-brand-ink);
 }
 
 .admin-textarea {
@@ -687,8 +685,8 @@
 }
 
 .badge-orange {
-    background-color: rgba(95, 158, 160, 0.12);
-    color: #5F9EA0;
+    background-color: rgba(15, 76, 99, 0.12);
+    color: var(--gm-brand-ink);
 }
 
 .action-buttons {

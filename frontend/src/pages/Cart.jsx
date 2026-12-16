@@ -38,12 +38,12 @@ export default function Cart() {
 
   return (
     <div style={{ maxWidth: '960px', margin: '0 auto', padding: '2rem 1.25rem 4rem' }}>
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-primary, #0f172a)' }}>
-        Shopping bag
+      <h1 className="s-display" style={{ fontSize: 'clamp(2.375rem, 5vw, 3.5rem)', marginBottom: '0.75rem' }}>
+        Your cart
       </h1>
       {!isEmpty && (
         <p style={{ color: 'var(--text-secondary, #64748b)', marginBottom: '2rem' }}>
-          {itemCount} item{itemCount === 1 ? '' : 's'} in your bag
+          {itemCount} item{itemCount === 1 ? '' : 's'} in your cart
         </p>
       )}
 
@@ -113,22 +113,13 @@ export default function Cart() {
               return (
                 <li
                   key={pid}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '100px 1fr auto',
-                    gap: '1rem',
-                    alignItems: 'center',
-                    padding: '1rem',
-                    borderRadius: '1rem',
-                    border: '1px solid var(--border-color, var(--gm-line))',
-                    background: 'var(--gm-surface)'
-                  }}
+                  className="s-cartline"
                 >
-                  <div style={{ width: 100, height: 100, borderRadius: '0.75rem', overflow: 'hidden', background: 'var(--gm-surface-3)' }}>
+                  <div className="s-cartline__photo">
                     {img ? (
                       <img src={img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
-                      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>🎁</div>
+                      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}></div>
                     )}
                   </div>
                   <div>
@@ -187,7 +178,7 @@ export default function Cart() {
                         onClick={() => runLineAction(pid, () => removeItem(pid))}
                         style={{
                           marginLeft: '0.5rem',
-                          color: '#dc2626',
+                          color: 'var(--gm-ribbon-ink)',
                           background: 'none',
                           border: 'none',
                           cursor: busy ? 'wait' : 'pointer',
@@ -199,11 +190,8 @@ export default function Cart() {
                       </button>
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <p style={{ margin: 0, fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--gm-ink-4)', fontWeight: 600 }}>
-                      Line subtotal
-                    </p>
-                    <p style={{ margin: '0.25rem 0 0', fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold-muted, #5F9EA0)' }}>
+                  <div className="s-cartline__total">
+                    <p>
                       {formatLkr(lineSubtotal)}
                     </p>
                   </div>
@@ -220,8 +208,7 @@ export default function Cart() {
               marginTop: '0.5rem',
               padding: '1.25rem 1.5rem',
               borderRadius: '1rem',
-              background: 'linear-gradient(135deg, var(--gm-surface-2) 0%, var(--gm-surface-3) 100%)',
-              border: '1px solid var(--gm-line)',
+              background: 'var(--gm-surface-2)',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'stretch',
@@ -230,9 +217,6 @@ export default function Cart() {
             }}
           >
             <div style={{ flex: '1 1 14rem', minWidth: 0 }}>
-              <p style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gm-ink-3)', marginBottom: '0.75rem', fontWeight: 700 }}>
-                Summary
-              </p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', marginBottom: '0.5rem', fontSize: '0.9375rem' }}>
                 <span style={{ color: 'var(--gm-ink-3)' }}>Subtotal</span>
                 <span style={{ fontWeight: 600, color: 'var(--gm-ink)' }}>{formatLkr(subtotalRounded)}</span>
@@ -252,11 +236,11 @@ export default function Cart() {
                   borderTop: '1px solid var(--gm-line)'
                 }}
               >
-                <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--gm-ink)' }}>Grand total</span>
-                <span style={{ fontWeight: 800, fontSize: '1.35rem', color: 'var(--gold-muted, #5F9EA0)' }}>{formatLkr(grandTotal)}</span>
+                <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--gm-ink)' }}>Total before delivery and fee</span>
+                <span style={{ fontWeight: 800, fontSize: '1.35rem', color: 'var(--gold-muted, var(--gm-brand-ink))' }}>{formatLkr(grandTotal)}</span>
               </div>
               <p style={{ fontSize: '0.75rem', color: 'var(--gm-ink-4)', marginTop: '0.65rem', marginBottom: 0, lineHeight: 1.45 }}>
-                Subtotal and grand total reflect your bag now. Final amount may include delivery and taxes when you checkout.
+                Delivery and a 2% merchandise fee are added at checkout, before you pay.
               </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.75rem', minWidth: 'min(100%, 14rem)' }}>

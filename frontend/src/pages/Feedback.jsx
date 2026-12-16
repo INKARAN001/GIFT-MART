@@ -72,9 +72,9 @@ export default function Feedback() {
         <span className="text-slate-700 dark:text-slate-300">Feedback</span>
       </nav>
 
-      <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">Send feedback to Gift Mart</h1>
+      <h1 className="s-display mb-4" style={{ fontSize: 'clamp(2.375rem, 5vw, 3.5rem)' }}>Send us feedback</h1>
       <p className="text-slate-600 dark:text-slate-400 mb-8 text-sm sm:text-base">
-        Questions, compliments, or issues — our team reads every message.
+        Questions, compliments or problems. We read every message.
       </p>
 
       <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/50 p-6 sm:p-8 shadow-sm">
@@ -125,7 +125,7 @@ export default function Feedback() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold px-8 py-3 hover:opacity-90 disabled:opacity-60"
+            className="s-btn"
           >
             {loading ? 'Sending…' : 'Send feedback'}
           </button>

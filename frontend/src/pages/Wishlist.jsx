@@ -86,8 +86,8 @@ export default function Wishlist() {
             marginBottom: '1.25rem',
             padding: '0.85rem 1.1rem',
             borderRadius: '0.75rem',
-            background: 'linear-gradient(135deg, rgba(95, 158, 160, 0.12), rgba(16, 185, 129, 0.1))',
-            border: '1px solid rgba(95, 158, 160, 0.35)',
+            background: 'linear-gradient(135deg, rgba(15, 76, 99, 0.12), rgba(16, 185, 129, 0.1))',
+            border: '1px solid rgba(15, 76, 99, 0.35)',
             color: 'var(--gm-success-ink)',
             fontSize: '0.9rem',
             fontWeight: 600,
@@ -131,7 +131,7 @@ export default function Wishlist() {
         <div style={{ textAlign: 'center', padding: '3rem', borderRadius: '1rem', border: '1px solid var(--gm-line)', background: 'var(--gm-surface-2)' }}>
           <span className="material-symbols-outlined" style={{ fontSize: '3rem', color: 'var(--gm-ink-4)' }}>favorite</span>
           <p style={{ marginTop: '1rem', color: 'var(--gm-ink-3)' }}>No saved items yet.</p>
-          <Link to="/products" style={{ display: 'inline-block', marginTop: '1rem', fontWeight: 700, color: '#5F9EA0' }}>Browse products</Link>
+          <Link to="/products" style={{ display: 'inline-block', marginTop: '1rem', fontWeight: 700, color: 'var(--gm-brand-ink)' }}>Browse products</Link>
         </div>
       ) : (
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -143,7 +143,7 @@ export default function Wishlist() {
               return (
                 <li key={pid} style={{ padding: '1rem', borderRadius: '1rem', border: '1px solid #fecaca', background: 'var(--gm-surface)' }}>
                   <p style={{ color: 'var(--gm-ink-3)' }}>Product no longer available.</p>
-                  <button type="button" onClick={() => remove(pid)} style={{ marginTop: '0.5rem', color: '#dc2626', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                  <button type="button" onClick={() => remove(pid)} style={{ marginTop: '0.5rem', color: 'var(--gm-ribbon-ink)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                     Remove
                   </button>
                 </li>
@@ -174,7 +174,7 @@ export default function Wishlist() {
                 </button>
                 <div>
                   <Link to={`/product/${pid}`} style={{ fontWeight: 700, color: 'var(--gm-ink)', textDecoration: 'none' }}>{p.name}</Link>
-                  <p style={{ marginTop: '0.35rem', color: '#5F9EA0', fontWeight: 700 }}>LKR {Number(p.price).toLocaleString()}</p>
+                  <p style={{ marginTop: '0.35rem', color: 'var(--gm-brand-ink)', fontWeight: 700 }}>LKR {Number(p.price).toLocaleString()}</p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'stretch' }}>
                   <button
@@ -186,7 +186,7 @@ export default function Wishlist() {
                   >
                     Move to cart
                   </button>
-                  <button type="button" disabled={busy} onClick={() => remove(pid)} style={{ color: '#dc2626', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '0.875rem' }}>
+                  <button type="button" disabled={busy} onClick={() => remove(pid)} style={{ color: 'var(--gm-ribbon-ink)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '0.875rem' }}>
                     Remove
                   </button>
                 </div>

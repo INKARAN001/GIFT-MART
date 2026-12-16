@@ -1,242 +1,35 @@
+/**
+ * Sample catalogue. Shown only when the API cannot be reached, so the shop can be previewed offline.
+ * Names describe what each photo shows. Prices are placeholders: the live ones come from the database.
+ */
 export const mockProducts = [
-    {
-        id: 'local_b1',
-        name: 'Classic Rose Elegance Bouquet',
-        category: 'Boquet',
-        price: 4500,
-        shortDescription: 'A timeless arrangement of premium roses with complementary foliage, presented in luxury packaging.',
-        tags: ['rose', 'romantic', 'premium', 'red', 'classic'],
-        image: '/photos/bouquet/1.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_b2',
-        name: 'Pastel Seasonal Arrangement',
-        category: 'Boquet',
-        price: 6200,
-        shortDescription: 'A refined mix of seasonal blooms in soft pastel tones, ideal for corporate and personal gifting.',
-        tags: ['pastel', 'spring', 'elegant', 'soft', 'floral'],
-        image: '/photos/bouquet/2.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_b3',
-        name: 'Luxury Premium Bloom Collection',
-        category: 'Boquet',
-        price: 8500,
-        shortDescription: 'Curated selection of premium and exotic florals for significant occasions and corporate events.',
-        tags: ['exotic', 'luxury', 'premium', 'large'],
-        image: '/photos/bouquet/3.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_b5',
-        name: 'Spring Seasonal Bouquet',
-        category: 'Boquet',
-        price: 3800,
-        shortDescription: 'Fresh seasonal blooms in a bright, balanced arrangement with extended vase life.',
-        tags: ['spring', 'bright', 'cheerful', 'yellow', 'mixed'],
-        image: '/photos/bouquet/5.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_bc',
-        name: 'Dairy Milk Chocolate Bouquet',
-        category: 'Boquet',
-        price: 2200,
-        shortDescription: 'Artfully arranged Dairy Milk chocolates in a gift-ready bouquet. Chocolate selection is customizable.',
-        tags: ['chocolate', 'dairy milk', 'sweet', 'edible', 'unique'],
-        image: '/photos/bouquet/chocolate Boquet.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_b6',
-        name: 'White Rose Premium Bouquet',
-        category: 'Boquet',
-        price: 5000,
-        shortDescription: 'Classic arrangement of premium white roses, suitable for formal occasions and sympathy tributes.',
-        tags: ['white', 'rose', 'elegant', 'wedding', 'classic'],
-        image: '/photos/bouquet/white rose boquet.webp',
-        customizable: true
-    },
-    {
-        id: 'local_b7',
-        name: 'Ferrero Rocher Chocolate Bouquet',
-        category: 'Boquet',
-        price: 3500,
-        shortDescription: 'Luxury Ferrero Rocher chocolates presented in an elegant edible bouquet format.',
-        tags: ['ferrero', 'chocolate', 'luxury', 'edible', 'gold'],
-        image: '/photos/bouquet/ferrero rocher boquet.webp',
-        customizable: true
-    },
-    {
-        id: 'local_b8',
-        name: 'KitKat Chocolate Bouquet',
-        category: 'Boquet',
-        price: 1800,
-        shortDescription: 'Chocolate bouquet featuring KitKat bars, creatively arranged for a memorable edible gift.',
-        tags: ['kitkat', 'chocolate', 'fun', 'edible', 'unique'],
-        image: '/photos/bouquet/kitkat boquet.jpg',
-        customizable: true
-    },
-    {
-        id: 'local_b9',
-        name: 'Multi-Bloom Seasonal Bouquet',
-        category: 'Boquet',
-        price: 7200,
-        shortDescription: 'A curated blend of seasonal flowers in a single statement arrangement for lasting impact.',
-        tags: ['mixed', 'colorful', 'seasonal', 'vibrant', 'floral'],
-        image: '/photos/bouquet/MULTI flower bouquet.webp',
-        customizable: true
-    },
-    {
-        id: 'local_b10',
-        name: 'Classic Red Rose Bouquet',
-        category: 'Boquet',
-        price: 4800,
-        shortDescription: 'Premium red roses in a full, traditional bouquet for expressions of appreciation and romance.',
-        tags: ['rose', 'red', 'romantic', 'classic', 'love'],
-        image: '/photos/bouquet/rose bouqet.jpg',
-        customizable: true
-    },
-    {
-        id: 'local_b11',
-        name: 'Snickers Chocolate Bouquet',
-        category: 'Boquet',
-        price: 2400,
-        shortDescription: 'Snickers bars arranged in an edible bouquet—an ideal gift for chocolate enthusiasts.',
-        tags: ['snickers', 'chocolate', 'edible', 'nut', 'sweet'],
-        image: '/photos/bouquet/snickers boquet.webp',
-        customizable: true
-    },
-    {
-        id: 'local_g1',
-        name: 'Midnight Surprise Gift Box',
-        category: 'Gift Box',
-        price: 7500,
-        shortDescription: 'Premium curated assortment in an elegant dark-themed presentation with a concealed keepsake.',
-        tags: ['dark', 'surprise', 'premium', 'treats', 'mystery'],
-        image: '/photos/giftbox/1.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_g2',
-        name: 'Platinum Care & Wellness Box',
-        category: 'Gift Box',
-        price: 9200,
-        shortDescription: 'Curated wellness and self-care items in premium packaging for relaxation and gifting.',
-        tags: ['wellness', 'self-care', 'spa', 'relax', 'platinum'],
-        image: '/photos/giftbox/2.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_g3',
-        name: 'Classic Celebration Gift Trunk',
-        category: 'Gift Box',
-        price: 6500,
-        shortDescription: 'Artisan-curated selection for birthdays and anniversaries, presented in a keepsake trunk.',
-        tags: ['birthday', 'anniversary', 'classic', 'artisan', 'celebrate'],
-        image: '/photos/giftbox/3.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_g4',
-        name: 'Corporate Executive Gift Box',
-        category: 'Gift Box',
-        price: 12500,
-        shortDescription: 'Professional assortment of premium accessories and items suited to corporate gifting.',
-        tags: ['corporate', 'professional', 'high-end', 'business', 'sleek'],
-        image: '/photos/giftbox/4.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_f1',
-        name: 'Vintage Oak Photo Frame',
-        category: 'Frames',
-        price: 3500,
-        shortDescription: 'Distressed oak wood frame with a warm finish, designed to complement cherished photographs.',
-        tags: ['vintage', 'oak', 'wood', 'warm', 'rustic'],
-        image: '/photos/frames/frames_1.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_f2',
-        name: 'Minimalist Matte Black Frame',
-        category: 'Frames',
-        price: 4200,
-        shortDescription: 'Sleek matte black frame with a minimal profile to highlight your artwork or photography.',
-        tags: ['minimalist', 'black', 'matte', 'modern', 'sleek'],
-        image: '/photos/frames/frames_2.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_f3',
-        name: 'Gold Trim Classic Frame',
-        category: 'Frames',
-        price: 5500,
-        shortDescription: 'Elegant frame with gold-trim detailing, suited to formal displays and premium photography.',
-        tags: ['gold', 'royal', 'classic', 'elegant', 'metal'],
-        image: '/photos/frames/frames_3.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_f5',
-        name: 'Platinum Gallery Frame',
-        category: 'Frames',
-        price: 6000,
-        shortDescription: 'Gallery-grade frame in a premium finish, designed for professional display and lasting quality.',
-        tags: ['gallery', 'professional', 'premium', 'platinum', 'large'],
-        image: '/photos/frames/frames_5.jpeg',
-        customizable: true
-    },
-    {
-        id: 'local_c1',
-        name: 'Alphabet Early Learning Cards',
-        category: 'Flash Cards',
-        price: 1500,
-        shortDescription: 'Color-coded alphabet cards designed to support early literacy and letter recognition.',
-        tags: ['kids', 'alphabet', 'learning', 'abc', 'toddler'],
-        image: '/photos/flashcards/1.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_c2',
-        name: 'Number Discovery Flash Cards',
-        category: 'Flash Cards',
-        price: 1500,
-        shortDescription: 'Illustrated counting and number-recognition cards for early mathematics development.',
-        tags: ['kids', 'numbers', 'counting', 'math', 'interactive'],
-        image: '/photos/flashcards/2.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_c3',
-        name: 'Animal Kingdom Flash Card Set',
-        category: 'Flash Cards',
-        price: 1800,
-        shortDescription: 'Educational set featuring wildlife photography and key facts for nature and science learning.',
-        tags: ['animals', 'nature', 'kids', 'facts', 'wildlife'],
-        image: '/photos/flashcards/3.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_c4',
-        name: 'Advanced Mathematics Flash Cards',
-        category: 'Flash Cards',
-        price: 2200,
-        shortDescription: 'Visual aids for multiplication, division, and problem-solving for primary school learners.',
-        tags: ['math', 'advanced', 'school', 'numbers', 'visual'],
-        image: '/photos/flashcards/4.jpeg',
-        customizable: false
-    },
-    {
-        id: 'local_c5',
-        name: 'World Geography Flash Card Series',
-        category: 'Flash Cards',
-        price: 2500,
-        shortDescription: 'Comprehensive set covering countries, flags, and landmarks for geography education.',
-        tags: ['geography', 'world', 'flags', 'countries', 'travel'],
-        image: '/photos/flashcards/5.jpeg',
-        customizable: false
-    }
+  {"id": "local_b1", "name": "Red Jhumka Bouquet", "category": "Bouquet", "price": 4500, "shortDescription": "Pairs of jhumka earrings and two KitKats in red and white wrap, tied with a red bow.", "tags": ["jhumka", "earrings", "jewellery", "red", "chocolate"], "image": "/photos/bouquet/1.jpeg", "customizable": true},
+  {"id": "local_b2", "name": "Red and Silver Earring Bouquet", "category": "Bouquet", "price": 6200, "shortDescription": "Jhumkas and stud earrings with KitKats and ribbon roses, finished with a large silver bow.", "tags": ["earrings", "jhumka", "silver", "red", "chocolate"], "image": "/photos/bouquet/2.jpeg", "customizable": true},
+  {"id": "local_b3", "name": "Earring and Scrunchie Bouquet", "category": "Bouquet", "price": 3800, "shortDescription": "Earrings, scrunchies and a hair claw in white wrap with a dotted bow.", "tags": ["earrings", "scrunchie", "hair", "white"], "image": "/photos/bouquet/3.jpeg", "customizable": true},
+  {"id": "local_b5", "name": "Maroon Oxidised Earring Bouquet", "category": "Bouquet", "price": 3800, "shortDescription": "Oxidised earrings in maroon and marble wrap with a printed Just for You ribbon.", "tags": ["earrings", "oxidised", "maroon"], "image": "/photos/bouquet/5.jpeg", "customizable": true},
+  {"id": "local_bc", "name": "Dairy Milk Bouquet", "category": "Bouquet", "price": 2200, "shortDescription": "Dairy Milk bars fanned out in royal blue and white wrap.", "tags": ["chocolate", "dairy", "milk", "blue"], "image": "/photos/bouquet/chocolate Boquet.jpeg", "customizable": true},
+  {"id": "local_b6", "name": "Burgundy Bangle Bouquet", "category": "Bouquet", "price": 5000, "shortDescription": "Bangles, a ring, earrings, press-on nails and a velvet bow in white wrap.", "tags": ["bangles", "jewellery", "burgundy", "ring", "nails"], "image": "/photos/bouquet/gallery/01.jpeg", "customizable": true},
+  {"id": "local_b7", "name": "Red and Black Rose Bouquet", "category": "Bouquet", "price": 3500, "shortDescription": "Red and black roses in black and red wrap with a Just for You ribbon.", "tags": ["rose", "roses", "red", "black", "romantic"], "image": "/photos/bouquet/gallery/05.jpeg", "customizable": false},
+  {"id": "local_b8", "name": "Beauty and Jewellery Bouquet", "category": "Bouquet", "price": 8500, "shortDescription": "Necklace set, jhumkas, perfume, nail colour, scrunchies and hair claws in one large bouquet.", "tags": ["jewellery", "makeup", "perfume", "large", "burgundy"], "image": "/photos/bouquet/gallery/06.jpeg", "customizable": true},
+  {"id": "local_b9", "name": "Pink Rose and Jhumka Bouquet", "category": "Bouquet", "price": 4500, "shortDescription": "Pink and purple roses under a row of jhumkas, with a paper butterfly.", "tags": ["rose", "pink", "purple", "jhumka", "butterfly"], "image": "/photos/bouquet/gallery/13.jpeg", "customizable": true},
+  {"id": "local_b10", "name": "Purple Earring Bouquet", "category": "Bouquet", "price": 6200, "shortDescription": "A full fan of earrings with red ribbon roses in purple and gold-edged wrap.", "tags": ["earrings", "purple", "large", "red", "roses"], "image": "/photos/bouquet/gallery/14.jpeg", "customizable": true},
+  {"id": "local_b11", "name": "Lavender Jewellery Bouquet", "category": "Bouquet", "price": 5000, "shortDescription": "A watch, necklace, earrings and press-on nails in lavender marble wrap.", "tags": ["lavender", "watch", "necklace", "nails"], "image": "/photos/bouquet/gallery/15.jpeg", "customizable": true},
+  {"id": "local_g1", "name": "Waffle Heart Gift Box", "category": "Gift Box", "price": 3500, "shortDescription": "Heart-shaped box in deep red with a satin ribbon and gift tag.", "tags": ["heart", "box", "red", "romantic"], "image": "/photos/home/heart-box.webp", "customizable": false},
+  {"id": "local_g2", "name": "Saree and Watch Gift Box", "category": "Gift Box", "price": 7500, "shortDescription": "Fabric, a watch, bangles, a floral hair clip and a Snickers, packed in a red box with a card.", "tags": ["saree", "watch", "bangles", "valentine", "large"], "image": "/photos/giftbox/2.jpeg", "customizable": true},
+  {"id": "local_g3", "name": "Heart Chocolate Set", "category": "Gift Box", "price": 2200, "shortDescription": "Heart-shaped boxes of foil-wrapped chocolates.", "tags": ["chocolate", "heart"], "image": "/photos/giftbox/3.jpeg", "customizable": false},
+  {"id": "local_g4", "name": "Clear Tote Gift Set", "category": "Gift Box", "price": 4500, "shortDescription": "Body spray, lip colour and treats in a reusable clear tote.", "tags": ["tote", "perfume", "cosmetics"], "image": "/photos/giftbox/4.jpeg", "customizable": true},
+  {"id": "local_g5", "name": "Chocolate Basket", "category": "Gift Box", "price": 3800, "shortDescription": "Cane basket filled with chocolate bars and tied with a red bow.", "tags": ["chocolate", "basket", "cane"], "image": "/photos/giftbox/5.jpeg", "customizable": true},
+  {"id": "local_g6", "name": "Red Heart Box with White Bow", "category": "Gift Box", "price": 3500, "shortDescription": "Textured red heart box with gold trim and a white satin bow.", "tags": ["heart", "box", "red", "white", "bow"], "image": "/photos/giftbox/whatsapp-hero.jpeg", "customizable": false},
+  {"id": "local_f1", "name": "Photo Jigsaw Frame", "category": "Frames", "price": 3500, "shortDescription": "Your photo printed as a jigsaw and set in an oak-finish frame.", "tags": ["photo", "jigsaw", "puzzle", "oak", "couple"], "image": "/photos/frames/frames_1.jpeg", "customizable": true},
+  {"id": "local_f2", "name": "Song and Photo Frame", "category": "Frames", "price": 2800, "shortDescription": "Your photo with a lyric or message and a scannable song code, in a black frame.", "tags": ["song", "music", "photo", "black", "tamil"], "image": "/photos/frames/frames_2.jpeg", "customizable": true},
+  {"id": "local_f4", "name": "Light-up Reveal Frame", "category": "Frames", "price": 4800, "shortDescription": "One picture by day. Switch it on and the hidden half of your photo appears.", "tags": ["light", "lamp", "led", "photo", "night", "reveal"], "image": "/photos/frames/frames_5.jpeg", "customizable": true},
+  {"id": "local_c1", "name": "Brown Music Card", "category": "Flash Cards", "price": 1500, "shortDescription": "Wallet-size card with a scannable song code, your date and a short message.", "tags": ["music", "song", "card", "wallet"], "image": "/photos/flashcards/1.jpeg", "customizable": true},
+  {"id": "local_c3", "name": "Heart Map Photo Card", "category": "Flash Cards", "price": 1500, "shortDescription": "Your photo above a heart-shaped map of a place that matters to you both.", "tags": ["map", "photo", "card", "couple"], "image": "/photos/flashcards/3.jpeg", "customizable": true},
+  {"id": "local_c4", "name": "Scan Me Love Card", "category": "Flash Cards", "price": 1200, "shortDescription": "A photo card with a QR code that opens the link you choose.", "tags": ["qr", "photo", "card", "love"], "image": "/photos/flashcards/4.jpeg", "customizable": true},
+  {"id": "local_c7", "name": "Black Marble Music Card", "category": "Flash Cards", "price": 1500, "shortDescription": "Black and gold card with a scannable song code and your date, delivered in a box.", "tags": ["music", "song", "card", "marble", "black"], "image": "/photos/flashcards/7.jpeg", "customizable": true},
 ];
+
+/** Find a sample product by id. Real database ids never start with `local_`. */
+export function findMockProduct(id) {
+  return mockProducts.find((p) => p.id === id) || null;
+}
