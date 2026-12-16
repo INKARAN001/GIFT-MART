@@ -1,341 +1,111 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../api/api';
-import CategoryCarousel from '../components/home/CategoryCarousel';
+import LightFrame from '../components/home/LightFrame';
+import Newsletter from '../components/home/Newsletter';
+import ProductGrid, { ProductGridSkeleton } from '../components/product/ProductGrid';
+import useCategories from '../hooks/useCategories';
+import { mixCategories } from '../utils/mixCategories';
+import { fetchProducts } from '../utils/fetchProducts';
+import { displayCategoryLabel } from '../utils/categoryLabel';
+import { getImageSrc } from '../utils/imageUrl';
+import { SOCIAL } from '../config/social';
 
-// Category card fallbacks when API has no image (paths under public/photos/)
-const FALLBACK_IMAGES = [
-  '/photos/flashcards/4.jpeg',
-  '/photos/bouquet/gallery/01.jpeg',
-  '/photos/frames/frames_1.jpeg',
-  '/photos/giftbox/1.jpeg',
+const PERSONAL = [
+  { to: '/products/frames', image: 'song-frame', title: 'Your words, in Tamil or English', text: 'A lyric or message under your picture, with the song beside it.' },
+  { to: '/products/flash-cards', image: 'music-card', title: 'Your song, on a card', text: 'Scan the code and it plays. Add your date and a few words.' },
+  { to: '/products/flash-cards', image: 'map-card', title: 'Your place, on the map', text: 'Where you met, shaped into a heart under your photo.' },
 ];
 
-/** Used only if /api/categories is empty or fails — slugs must match Category documents. */
-const STATIC_CATEGORY_FALLBACK = [
-  { name: 'Flash Cards', slug: 'flash-cards', tagline: 'Aesthetic', overlay: 'Trending' },
-  { name: 'Bouquet', slug: 'bouquets', tagline: 'Hand-picked Elegance', overlay: 'New' },
-  { name: 'Frames', slug: 'frames', tagline: 'Preserve Your Memories', overlay: 'Bestseller' },
-  { name: 'Gift Box', slug: 'gift-boxes', tagline: 'Pre-curated Perfection', overlay: 'Popular' },
+const WALL = [
+  ['06', 'Bouquet of jewellery, perfume and nail colour in burgundy and white wrap'],
+  ['05', 'Bouquet of red and black roses'],
+  ['11', 'Earring bouquet with a pink spotted bow and blue butterfly'],
+  ['14', 'Purple earring bouquet with red ribbon roses'],
+  ['13', 'Pink and purple rose bouquet with jhumka earrings'],
+  ['01', 'Bouquet of bangles and earrings with a velvet bow'],
+  ['16', 'Earring bouquet in white wrap printed with the word Beautiful'],
+  ['09', 'Earring and chocolate bouquet with a pink bow'],
+  ['15', 'Lavender bouquet with a watch and necklace'],
 ];
-
-// Stricter format: local part + @ + domain with at least one dot, sensible length
-const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
-const MAX_EMAIL_LENGTH = 254;
-
-// Common disposable/temporary email domains — blocks obvious fake signups
-const DISPOSABLE_DOMAINS = new Set([
-  'tempmail.com', 'temp-mail.org', 'guerrillamail.com', 'guerrillamail.org', '10minutemail.com',
-  'throwaway.email', 'fakeinbox.com', 'trashmail.com', 'mailinator.com', 'yopmail.com',
-  'getnada.com', 'mailnesia.com', 'sharklasers.com', 'guerrillamail.info', 'grr.la',
-  'dispostable.com', 'maildrop.cc', 'tempinbox.com', 'mohmal.com', 'emailondeck.com',
-  'mintemail.com', 'tempail.com', 'anonymbox.com', 'discard.email', 'tmpeml.com',
-]);
-
-const HIGHLIGHTS = [
-  { icon: 'auto_awesome', title: 'Customizable gifts', text: 'Personalise bouquets, frames & boxes' },
-  { icon: 'local_shipping', title: 'Island-wide delivery', text: 'Shipped from our Jaffna studio' },
-  { icon: 'lock', title: 'Secure checkout', text: 'Card payments powered by Stripe' },
-  { icon: 'travel_explore', title: 'Live order tracking', text: 'Follow your gift on the map' },
-];
-
-function isDisposableEmail(email) {
-  const domain = email.split('@')[1]?.toLowerCase();
-  return domain ? DISPOSABLE_DOMAINS.has(domain) : true;
-}
 
 export default function Home() {
-  const [shopCategories, setShopCategories] = useState(null);
-  const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
-  const [step, setStep] = useState('email'); // 'email' | 'code'
-  const [pendingEmail, setPendingEmail] = useState('');
-  const [sentCode, setSentCode] = useState(''); // when API returns code (e.g. mail not sent), show on screen
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
-  const [message, setMessage] = useState('');
+  const { categories } = useCategories();
+  const [products, setProducts] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const res = await api.get('/categories');
-        if (!cancelled) setShopCategories(Array.isArray(res.data) ? res.data : []);
-      } catch {
-        if (!cancelled) setShopCategories([]);
-      }
-    })();
+    fetchProducts().then((list) => {
+      if (!cancelled) setProducts(mixCategories(list.filter((p) => p.stock !== 0 && p.active !== false), 8));
+    });
     return () => { cancelled = true; };
   }, []);
 
-  const categoryCards = useMemo(
-    () =>
-      shopCategories && shopCategories.length > 0
-        ? shopCategories.map((cat, idx) => ({
-            ...cat,
-            image: cat.image || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length],
-            tagline: cat.tagline || cat.description || STATIC_CATEGORY_FALLBACK[idx % STATIC_CATEGORY_FALLBACK.length]?.tagline || '',
-            overlay: cat.overlay ?? 'Trending',
-          }))
-        : STATIC_CATEGORY_FALLBACK.map((cat, idx) => ({
-            ...cat,
-            image: FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length],
-          })),
-    [shopCategories]
-  );
-
-  async function handleSendCode(e) {
-    e.preventDefault();
-    const trimmed = email.trim().toLowerCase();
-    if (!trimmed) {
-      setStatus('error');
-      setMessage('Please enter your email address.');
-      return;
-    }
-    if (trimmed.length > MAX_EMAIL_LENGTH) {
-      setStatus('error');
-      setMessage('Email address is too long.');
-      return;
-    }
-    if (!EMAIL_REGEX.test(trimmed)) {
-      setStatus('error');
-      setMessage('Please enter a valid email address.');
-      return;
-    }
-    if (isDisposableEmail(trimmed)) {
-      setStatus('error');
-      setMessage('Please use a permanent email address (e.g. Gmail, Outlook). Temporary email addresses are not allowed.');
-      return;
-    }
-    setStatus('loading');
-    setMessage('');
-    setSentCode('');
-    try {
-      const res = await api.post('/newsletter/send-code', { email: trimmed });
-      setPendingEmail(trimmed);
-      setStep('code');
-      setStatus('idle');
-      setMessage('');
-      setCode('');
-      if (res.data?.code) setSentCode(res.data.code);
-      else setSentCode('');
-    } catch (err) {
-      setStatus('error');
-      setMessage(err.response?.data?.message || 'Could not send code. Please try again.');
-    }
-  }
-
-  async function handleVerify(e) {
-    e.preventDefault();
-    const trimmedCode = code.trim().replace(/\s/g, '');
-    if (!trimmedCode) {
-      setStatus('error');
-      setMessage('Please enter the code we sent to your email.');
-      return;
-    }
-    setStatus('loading');
-    setMessage('');
-    try {
-      await api.post('/newsletter/verify', { email: pendingEmail, code: trimmedCode });
-      setStatus('success');
-      setMessage("You're subscribed! We'll be in touch.");
-      setStep('email');
-      setPendingEmail('');
-      setSentCode('');
-      setEmail('');
-      setCode('');
-    } catch (err) {
-      setStatus('error');
-      setMessage(err.response?.data?.message || 'Invalid or expired code. Please try again or request a new code.');
-    }
-  }
-
-  async function handleResendCode() {
-    setStatus('loading');
-    setMessage('');
-    try {
-      const res = await api.post('/newsletter/send-code', { email: pendingEmail });
-      setStatus('idle');
-      setMessage('We sent a new code to your email.');
-      setCode('');
-      if (res.data?.code) setSentCode(res.data.code);
-      else setSentCode('');
-    } catch (err) {
-      setStatus('error');
-      setMessage(err.response?.data?.message || 'Could not resend code. Please try again.');
-    }
-  }
-
   return (
     <>
-      {/* Hero: gradient always visible; video optional (file may be missing in some builds) */}
-      <section className="relative w-full overflow-hidden bg-slate-900 md:h-[85vh] h-[70vh] min-h-[320px] flex items-center justify-center">
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950" aria-hidden />
-        <video
-          className="relative z-[1] w-full h-full object-contain md:object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/Beige Simple Welcome Video.mp4" type="video/mp4" />
-        </video>
-        {/* Trending overlay label — UI/UX focus */}
-        <span className="overlay-hero-label">Trending Now</span>
-        <div className="absolute bottom-6 left-6 right-6 md:left-8 md:right-8 z-10 text-center">
-          <p className="text-white/95 text-sm md:text-base font-semibold uppercase tracking-[0.25em] drop-shadow-lg">Curated for You</p>
-        </div>
-      </section>
-
-      {/* Shop Collection CTA below video */}
-      <section className="flex flex-col items-center gap-10 py-10 px-4 bg-background-light dark:bg-background-dark">
-        <Link
-          to="/products"
-          className="group bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
-        >
-          Shop Collection
-          <span className="material-symbols-outlined transition-transform group-hover:translate-x-1" aria-hidden>arrow_forward</span>
-        </Link>
-
-        <ul className="w-full max-w-[1100px] grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Why shop with Gift Mart">
-          {HIGHLIGHTS.map((h, i) => (
-            <li
-              key={h.title}
-              data-reveal
-              style={{ '--reveal-delay': `${i * 80}ms` }}
-              className="gm-feature-card flex items-start gap-3 rounded-2xl bg-white/80 dark:bg-slate-900/70 backdrop-blur border border-slate-200/70 dark:border-slate-800 p-4 sm:p-5"
-            >
-              <span className="material-symbols-outlined shrink-0 rounded-xl bg-primary/10 text-primary p-2" aria-hidden>{h.icon}</span>
-              <div className="min-w-0">
-                <p className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">{h.title}</p>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">{h.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Category carousel */}
-      <section id="categories" className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="max-w-xl">
-            <span className="section-label">Curated Categories</span>
-            <h3 className="font-serif text-4xl md:text-5xl text-slate-900 dark:text-white">Gifts for every chapter of life</h3>
+      <section className="s-hero">
+        <div className="s-wrap s-hero__copy">
+          <h1 className="s-display">Gifts made by hand in Jaffna</h1>
+          <div className="s-hero__side">
+            <p className="s-lede">Earring bouquets, light-up frames, music cards and gift boxes, sent anywhere in Sri Lanka.</p>
+            <Link to="/products" className="s-btn">Shop all gifts</Link>
           </div>
-          <Link to="/products" className="text-primary font-bold flex items-center gap-2 group">
-            View All Collections
-            <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
-          </Link>
         </div>
-        <div data-reveal>
-          <CategoryCarousel categoryCards={categoryCards} />
+        <div className="s-panels">
+          {categories.slice(0, 4).map((c, i) => (
+            <Link key={c.slug} to={`/products/${c.slug}`} className="s-panel" style={{ '--i': i }}>
+              <img src={getImageSrc(c.image)} alt="" fetchPriority={i === 0 ? 'high' : undefined} />
+              <span className="s-panel__label">
+                <strong>{displayCategoryLabel(c.name)}</strong>
+                <span>{c.text}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {(products === null || products.length > 0) && (
+        <section className="s-wrap s-section">
+          <div className="s-head">
+            <h2 className="s-display">Pick one and we start making it</h2>
+            <Link to="/products" className="s-link">See all gifts</Link>
+          </div>
+          {products ? <ProductGrid products={products} four heading="h3" /> : <ProductGridSkeleton four />}
+        </section>
+      )}
+
+      <LightFrame />
+
+      <section className="s-wrap s-section">
+        <div className="s-head"><h2 className="s-display">Made with something of yours</h2></div>
+        <div className="s-own">
+          {PERSONAL.map((item) => (
+            <Link key={item.title} to={item.to}>
+              <div className="s-own__photo"><img src={`/photos/home/${item.image}.webp`} alt="" loading="lazy" /></div>
+              <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="bg-primary/5 dark:bg-primary/10 py-16 sm:py-20">
-        <div data-reveal className="max-w-4xl mx-auto text-center px-4 sm:px-6">
-          <h3 className="font-serif text-4xl md:text-5xl mb-6 text-slate-900 dark:text-white">Join the Art of Giving</h3>
-          <p className="text-slate-600 dark:text-slate-400 mb-10 text-lg">
-            {step === 'email'
-              ? 'Subscribe for exclusive updates, gifting inspiration, and first access to seasonal collections. We\'ll send a verification code to confirm your email.'
-              : `We sent a verification code to ${pendingEmail}. Enter it below to confirm your subscription.`}
-          </p>
-
-          {step === 'email' ? (
-            <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onSubmit={handleSendCode}>
-              <input
-                type="email"
-                placeholder="Your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={status === 'loading'}
-                className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-primary focus:border-primary px-6 py-4 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 disabled:opacity-60"
-                aria-invalid={status === 'error'}
-                aria-describedby={message ? 'newsletter-message' : undefined}
-              />
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary/20 disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {status === 'loading' ? 'Sending code…' : 'Send code'}
-              </button>
-            </form>
-          ) : (
-            <>
-              {sentCode ? (
-                <div className="mb-4 max-w-lg mx-auto rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/40 px-4 py-3 text-center text-sm text-amber-900 dark:text-amber-100">
-                  <p className="font-medium">We could not send email to your address.</p>
-                  <p className="mt-1 text-amber-800/90 dark:text-amber-200/90">
-                    The mail server is not configured or SMTP failed. To send codes by email, run the backend with Gmail app password set (<code className="text-xs bg-amber-100 dark:bg-amber-900/80 px-1 rounded">SPRING_MAIL_USERNAME</code> / <code className="text-xs bg-amber-100 dark:bg-amber-900/80 px-1 rounded">SPRING_MAIL_PASSWORD</code>), then restart and try again.
-                  </p>
-                  <p className="mt-3 text-slate-700 dark:text-slate-300">
-                    Temporary code (only if email fails):{' '}
-                    <strong className="text-primary font-mono text-lg tracking-widest">{sentCode}</strong>
-                  </p>
-                </div>
-              ) : (
-                <p className="mb-4 text-center text-slate-600 dark:text-slate-400 text-sm">
-                  Check your inbox and spam folder — the code should arrive within a minute.
-                </p>
-              )}
-              <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onSubmit={handleVerify}>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  placeholder="Enter 6-digit code"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  disabled={status === 'loading'}
-                  className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-primary focus:border-primary px-6 py-4 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 disabled:opacity-60 text-center text-xl tracking-[0.4em] font-mono"
-                  maxLength={6}
-                  aria-invalid={status === 'error'}
-                  aria-describedby={message ? 'newsletter-message' : undefined}
-                />
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary/20 disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                  {status === 'loading' ? 'Verifying…' : 'Confirm'}
-                </button>
-              </form>
-            </>
-          )}
-
-          {step === 'code' && (
-            <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm">
-              <button
-                type="button"
-                onClick={handleResendCode}
-                disabled={status === 'loading'}
-                className="text-primary font-medium hover:underline disabled:opacity-60"
-              >
-                Resend code
-              </button>
-              <button
-                type="button"
-                onClick={() => { setStep('email'); setPendingEmail(''); setCode(''); setSentCode(''); setStatus('idle'); setMessage(''); }}
-                disabled={status === 'loading'}
-                className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 disabled:opacity-60"
-              >
-                Use a different email
-              </button>
-            </div>
-          )}
-
-          {message && (
-            <p
-              id="newsletter-message"
-              role="alert"
-              className={`mt-4 text-sm ${status === 'success' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
-            >
-              {message}
-            </p>
-          )}
+      <section>
+        <div className="s-wrap s-head">
+          <h2 className="s-display">From our workbench</h2>
+          <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="s-link">More on Instagram</a>
+        </div>
+        <div className="s-strip" tabIndex={0} role="region" aria-label="Photos of bouquets we have made">
+          {WALL.map(([n, alt]) => <img key={n} src={`/photos/home/wall-${n}.webp`} alt={alt} loading="lazy" />)}
         </div>
       </section>
+
+      <section className="s-wrap s-section">
+        <dl className="s-facts">
+          <div><dt>Sent island-wide from Jaffna</dt><dd>The delivery cost depends on distance. You see it, with a 2% merchandise fee, before you pay.</dd></div>
+          <div><dt>Pay by card</dt><dd>Payments are handled by Stripe.</dd></div>
+          <div><dt>Follow it on the way</dt><dd>Use your order number to <Link to="/track-order" className="s-link">track your order</Link> until it arrives.</dd></div>
+        </dl>
+      </section>
+
+      <Newsletter />
     </>
   );
 }

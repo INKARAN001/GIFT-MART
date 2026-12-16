@@ -7,11 +7,16 @@ import { getImageSrc } from '../utils/imageUrl';
 import { FEATURES } from '../config/features';
 import { getApiBaseUrl } from '../utils/apiBase';
 import { jsonFromResponse } from '../utils/jsonResponse';
-import '../styles/product-detail.css';
+import StarRating, { StarIcon } from '../components/product/StarRating';
+import ProductGrid from '../components/product/ProductGrid';
+import { findMockProduct } from '../data/mockProducts';
+import { CATEGORY_FALLBACK } from '../data/shopCategories';
+import { displayCategoryLabel } from '../utils/categoryLabel';
+import { fetchProducts } from '../utils/fetchProducts';
+import { SOCIAL } from '../config/social';
 
 const API = getApiBaseUrl();
 
-/** One image per product (listing + detail). When missing, use this placeholder — no extra stock gallery. */
 const PLACEHOLDER_IMAGE = '/placeholder-gift.svg';
 
 export default function ProductDetail() {
@@ -24,11 +29,11 @@ export default function ProductDetail() {
     const [loading, setLoading] = useState(true);
     const [quantity, setQuantity] = useState(1);
     // Inline feedback for cart / wishlist actions (replaces browser alert pop-ups)
-    const [notice, setNotice] = useState(null); // { text, tone: 'success' | 'error' }
+    const [notice, setNotice] = useState(null); // { text, tone: 'success' | 'error', cart }
     const noticeTimerRef = useRef(null);
-    const showNotice = (text, tone = 'success') => {
+    const showNotice = (text, tone = 'success', cart = false) => {
         window.clearTimeout(noticeTimerRef.current);
-        setNotice({ text, tone });
+        setNotice({ text, tone, cart });
         noticeTimerRef.current = window.setTimeout(() => setNotice(null), 5000);
     };
     useEffect(() => () => window.clearTimeout(noticeTimerRef.current), []);
@@ -40,30 +45,35 @@ export default function ProductDetail() {
     const [reviewBusy, setReviewBusy] = useState(false);
     const [reviewFeedback, setReviewFeedback] = useState('');
 
-    const [mainImage, setMainImage] = useState(PLACEHOLDER_IMAGE);
+    const [related, setRelated] = useState([]);
+    const [imageFailed, setImageFailed] = useState(false);
 
     useEffect(() => {
-        const fetchProduct = async () => {
-            try {
-                const res = await api.get(`/products/${id}`);
-                setProduct(res.data);
-                const hero = res.data.image || res.data.imageUrl;
-                setMainImage(hero || PLACEHOLDER_IMAGE);
-            } catch {
-                setMainImage(PLACEHOLDER_IMAGE);
-                setProduct({
-                    name: 'Midnight Elegance Bouquet',
-                    category: 'Premium Selection',
-                    description: 'Hand-selected platinum-toned lilies, white roses, and aromatic eucalyptus in brushed silver tissue with silk ribbon. Suitable for corporate and personal gifting.',
-                    price: 4890,
-                    subtitle: 'A curated arrangement of premium blooms and silver-dusted foliage for lasting impression.'
-                });
-            } finally {
+        let cancelled = false;
+        setLoading(true);
+        setQuantity(1);
+        setNotice(null);
+        setImageFailed(false);
+        api.get(`/products/${encodeURIComponent(id)}`)
+            .then((res) => (res.data?.name ? res.data : null))
+            .catch(() => null)
+            .then((data) => {
+                if (cancelled) return;
+                setProduct(data || findMockProduct(id));
                 setLoading(false);
-            }
-        };
-        fetchProduct();
+            });
+        return () => { cancelled = true; };
     }, [id]);
+
+    const category = product?.category;
+    useEffect(() => {
+        if (!category) return undefined;
+        let cancelled = false;
+        fetchProducts({ filters: { categories: [category] }, size: 12 }).then((list) => {
+            if (!cancelled) setRelated(list.filter((x) => String(x._id || x.id) !== String(id)).slice(0, 4));
+        });
+        return () => { cancelled = true; };
+    }, [category, id]);
 
     const productId = product?._id || product?.id || id;
 
@@ -116,10 +126,21 @@ export default function ProductDetail() {
         );
     }
 
+    if (!product) {
+        return (
+            <div className="s-wrap s-page s-empty">
+                <h1 className="s-display">We can’t find that gift</h1>
+                <p className="s-lede">It may have been removed, or the link may be wrong.</p>
+                <Link to="/products" className="s-btn">See all gifts</Link>
+            </div>
+        );
+    }
+
     const p = product;
-    const productImageField = p?.image || p?.imageUrl;
-    /** Same URL as grid/card: one hero, no fake extra gallery shots. */
-    const thumbList = productImageField ? [productImageField] : [PLACEHOLDER_IMAGE];
+    const image = p.image || p.imageUrl;
+    const soldOut = p.active === false || p.stock === 0;
+    const maxQty = typeof p.stock === 'number' ? Math.max(1, p.stock) : Infinity;
+    const categoryInfo = CATEGORY_FALLBACK.find((c) => c.name === p.category);
 
     const buildCartPayload = () => ({
         _id: productId,
@@ -134,7 +155,7 @@ export default function ProductDetail() {
         setNotice(null);
         const r = await addToCart(buildCartPayload(), quantity);
         if (r.ok) {
-            showNotice(quantity > 1 ? `Added ${quantity} items to your cart.` : 'Added to your cart.');
+            showNotice(quantity > 1 ? `Added ${quantity} to your cart.` : 'Added to your cart.', 'success', true);
         } else showNotice(r.message || 'Could not add to cart', 'error');
     };
 
@@ -214,243 +235,126 @@ export default function ProductDetail() {
     };
 
     return (
-        <div className="pd-page pd-page--figma">
-            <div className="pd-figma-gradient" aria-hidden />
-            <main className="pd-main pd-main--figma">
-                <div className="pd-figma-grid">
-                    <div className="pd-figma-col pd-figma-col--media">
-                        <Link to="/products" className="pd-back-link">
-                            <span className="pd-back-link__arrow" aria-hidden>←</span>
-                            <span>Back to products</span>
-                        </Link>
+        <div className="s-wrap s-page">
+            <nav className="s-crumbs" aria-label="Breadcrumb">
+                <Link to="/products">All gifts</Link>
+                {categoryInfo && (
+                    <>
+                        <span aria-hidden>/</span>
+                        <Link to={`/products/${categoryInfo.slug}`}>{displayCategoryLabel(p.category)}</Link>
+                    </>
+                )}
+            </nav>
 
-                        <div className="pd-gallery-figma">
-                            <div className="pd-gallery-figma__hero">
-                                <img
-                                    src={getImageSrc(mainImage) || mainImage}
-                                    alt={p?.name || 'Product'}
-                                    className="pd-gallery-figma__img"
-                                />
-                            </div>
-                            {thumbList.length > 1 ? (
-                                <div className="pd-thumbs-figma">
-                                    {thumbList.map((img, idx) => (
-                                        <button
-                                            key={`${img}-${idx}`}
-                                            type="button"
-                                            className={`pd-thumbs-figma__btn ${mainImage === img ? 'is-active' : ''}`}
-                                            style={{ backgroundImage: `url("${getImageSrc(img) || img}")` }}
-                                            onClick={() => setMainImage(img)}
-                                            aria-label={`View image ${idx + 1}`}
-                                        />
-                                    ))}
-                                </div>
-                            ) : null}
+            <div className="s-product">
+                <div className="s-product__photo">
+                    <img src={image && !imageFailed ? getImageSrc(image) : PLACEHOLDER_IMAGE} alt={p.name} onError={() => setImageFailed(true)} />
+                </div>
+
+                <div className="s-product__info">
+                    <h1 className="s-display">{p.name}</h1>
+                    {FEATURES.REVIEWS && avgRating != null && (
+                        <a href="#reviews"><StarRating averageRating={avgRating} reviewCount={reviewCount} /></a>
+                    )}
+                    <p className="s-product__price">LKR {Number(p.price ?? 0).toLocaleString()}</p>
+                    {(p.description || p.shortDescription) && <p className="s-lede">{p.description || p.shortDescription}</p>}
+
+                    {soldOut ? (
+                        <p className="s-notice">This gift is sold out right now.</p>
+                    ) : (
+                        <div className="s-qty" role="group" aria-label="Quantity">
+                            <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} disabled={quantity <= 1} aria-label="One fewer">−</button>
+                            <output aria-live="polite">{quantity}</output>
+                            <button type="button" onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))} disabled={quantity >= maxQty} aria-label="One more">+</button>
                         </div>
+                    )}
+
+                    <div className="s-buy">
+                        {!soldOut && (
+                            <>
+                                <button type="button" className="s-btn" onClick={handleAddToCart}>Add to cart</button>
+                                <button type="button" className="s-btn s-btn--line" onClick={handleBuyNow}>Buy now</button>
+                            </>
+                        )}
+                        <button type="button" className="s-btn s-btn--line" onClick={handleWishlist}>Save to wishlist</button>
                     </div>
 
-                    <div className="pd-figma-col pd-figma-col--detail">
-                        <section className="pd-section-meta">
-                            <h1 className="pd-title-figma">{p?.name}</h1>
-                            <p className="pd-price-figma">
-                                LKR {Number(p?.price ?? 0).toLocaleString()}
-                            </p>
-                            {FEATURES.REVIEWS && (
-                                <div className="pd-rating-inline" aria-label={avgRating != null ? `${avgRating.toFixed(1)} average` : 'No ratings yet'}>
-                                    {avgRating != null && avgRating > 0 ? (
-                                        <>
-                                            {Array.from({ length: 5 }, (_, i) => (
-                                                <span
-                                                    key={i}
-                                                    className={`material-symbols-outlined pd-star ${i < Math.round(avgRating) ? 'filled' : ''}`}
-                                                    style={{ fontVariationSettings: '"FILL" 1' }}
-                                                >
-                                                    star
-                                                </span>
-                                            ))}
-                                            <span className="pd-rating-inline__count">
-                                                {avgRating.toFixed(1)} · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
-                                            </span>
-                                        </>
-                                    ) : (
-                                        <span className="pd-rating-inline__count" style={{ fontWeight: 600, color: 'var(--text-secondary, #64748b)' }}>
-                                            No ratings yet
-                                        </span>
-                                    )}
-                                </div>
-                            )}
-                            <div className="pd-desc-border">
-                                <p className="pd-desc-figma">
-                                    {p?.description || p?.subtitle || p?.shortDescription || 'Premium quality product in gift-ready packaging.'}
-                                </p>
-                            </div>
-                        </section>
+                    {notice && (
+                        <div role={notice.tone === 'error' ? 'alert' : 'status'} className={`s-notice${notice.tone === 'error' ? ' s-notice--error' : ''}`}>
+                            {notice.text}
+                            {notice.cart && <Link to="/cart" className="s-link">View cart</Link>}
+                        </div>
+                    )}
 
-                        <section className="pd-section-actions">
-                            {notice ? (
-                                <div
-                                    role={notice.tone === 'error' ? 'alert' : 'status'}
-                                    aria-live="polite"
-                                    className={`pd-cart-toast pd-cart-toast--figma${notice.tone === 'error' ? ' pd-cart-toast--error' : ''}`}
-                                >
-                                    {notice.text}
-                                </div>
-                            ) : null}
-
-                            <div className="pd-qty-row-figma">
-                                <span className="pd-qty-label">Quantity</span>
-                                <div className="pd-qty-controls">
-                                    <button type="button" className="pd-qty-hit" onClick={() => setQuantity((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">
-                                        <span className="pd-qty-icon">−</span>
-                                    </button>
-                                    <span className="pd-qty-num">{quantity}</span>
-                                    <button type="button" className="pd-qty-hit" onClick={() => setQuantity((q) => q + 1)} aria-label="Increase quantity">
-                                        <span className="pd-qty-icon">+</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="pd-buttons-figma">
-                                <button type="button" className="pd-btn-figma pd-btn-figma--primary" onClick={handleAddToCart}>
-                                    Add to cart
-                                </button>
-                                <button type="button" className="pd-btn-figma pd-btn-figma--secondary" onClick={handleWishlist}>
-                                    Wishlist
-                                </button>
-                                <button type="button" className="pd-btn-figma-link" onClick={handleBuyNow}>
-                                    Buy now
-                                </button>
-                            </div>
-                        </section>
-
-                        {FEATURES.REVIEWS ? (<section className="pd-section-reviews">
-                            <h2 className="pd-reviews-heading">Reviews</h2>
-                            {user && myReview?.hasReview && (
-                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>
-                                    {myReview.moderationStatus === 'pending'
-                                        ? 'Your review is pending moderation and will appear here once approved.'
-                                        : myReview.moderationStatus === 'rejected'
-                                            ? 'Your review was not approved. Contact support if you have questions.'
-                                            : 'Thanks for your feedback!'}
-                                </p>
-                            )}
-                            {user && reviewMeLoaded && !myReview?.hasReview && myReview?.canReview === false && (
-                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--text-secondary, #64748b)' }}>
-                                    Only customers who have purchased this product (completed paid order) can leave a star rating and review.
-                                </p>
-                            )}
-                            {user && reviewMeLoaded && !myReview?.hasReview && myReview?.canReview && (
-                                <form onSubmit={submitReview} className="pd-review-form" style={{ marginBottom: '1.25rem', padding: '1rem', borderRadius: '12px', border: '1px solid var(--gm-line-strong)', background: 'var(--gm-surface-2)' }}>
-                                    <p style={{ margin: '0 0 0.75rem', fontWeight: 700, fontSize: '0.9rem' }}>Write a review</p>
-                                    <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '0.75rem' }} role="group" aria-label="Rating (1 to 5 stars)">
-                                        {[1, 2, 3, 4, 5].map((n) => (
-                                            <button
-                                                key={n}
-                                                type="button"
-                                                onClick={() => setReviewRating(n)}
-                                                className="material-symbols-outlined gm-star-rating__btn"
-                                                style={{
-                                                    fontVariationSettings: '"FILL" 1',
-                                                    fontSize: '1.75rem',
-                                                    border: 'none',
-                                                    background: 'none',
-                                                    cursor: 'pointer',
-                                                    color: n <= reviewRating ? '#ca8a04' : '#cbd5e1',
-                                                    padding: '0.15rem',
-                                                }}
-                                                aria-label={`${n} star${n > 1 ? 's' : ''}`}
-                                                aria-pressed={n <= reviewRating}
-                                            >
-                                                star
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <textarea
-                                        className="form-control"
-                                        rows={3}
-                                        placeholder="Share your experience (min. 3 characters)"
-                                        value={reviewComment}
-                                        onChange={(e) => setReviewComment(e.target.value)}
-                                        required
-                                        minLength={3}
-                                        maxLength={2000}
-                                        style={{ width: '100%', marginBottom: '0.75rem', borderRadius: '8px', padding: '0.5rem' }}
-                                    />
-                                    {reviewFeedback && (
-                                        <p
-                                            role="status"
-                                            style={{
-                                                fontSize: '0.9rem',
-                                                fontWeight: 600,
-                                                color: reviewFeedback.includes('Thank you') || reviewFeedback.includes('moderation') || reviewFeedback.includes('pending') ? '#15803d' : '#b91c1c',
-                                                marginBottom: '0.5rem',
-                                                padding: '0.5rem 0.65rem',
-                                                borderRadius: 8,
-                                                background: reviewFeedback.includes('Thank you') ? 'rgba(22, 163, 74, 0.08)' : 'transparent',
-                                            }}
-                                        >
-                                            {reviewFeedback}
-                                        </p>
-                                    )}
-                                    <button type="submit" className="pd-btn-figma pd-btn-figma--primary" disabled={reviewBusy} style={{ fontSize: '0.875rem' }}>
-                                        {reviewBusy ? 'Submitting…' : 'Submit review'}
-                                    </button>
-                                </form>
-                            )}
-                            {!user && (
-                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>
-                                    <Link to="/login">Sign in</Link> to see if you can leave a review (purchase required).
-                                </p>
-                            )}
-                            {user && !reviewMeLoaded && FEATURES.REVIEWS && (
-                                <p className="pd-desc-figma" style={{ marginBottom: '1rem', fontSize: '0.9rem', color: 'var(--gm-ink-4)' }}>Checking review eligibility…</p>
-                            )}
-                            <ul className="pd-reviews-list">
-                                {displayReviews.length === 0 ? (
-                                    <li className="pd-review-card" style={{ opacity: 0.85 }}>No reviews yet.</li>
-                                ) : (
-                                    displayReviews.map((rev) => (
-                                        <li key={rev._id || rev.id} className="pd-review-card">
-                                            <div className="pd-review-card__head">
-                                                <div>
-                                                    <p className="pd-review-card__name">{(rev.userName || 'Customer').toUpperCase()}</p>
-                                                    <p className="pd-review-card__date">{formatReviewDate(rev.createdAt)}</p>
-                                                </div>
-                                                <div className="pd-review-stars" aria-hidden>
-                                                    {Array.from({ length: 5 }, (_, i) => (
-                                                        <span
-                                                            key={i}
-                                                            className={`material-symbols-outlined ${i < (rev.rating || 0) ? 'filled' : ''}`}
-                                                            style={{ fontVariationSettings: '"FILL" 1', fontSize: '12px' }}
-                                                        >
-                                                            star
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <p className="pd-review-card__text">{rev.comment || '—'}</p>
-                                        </li>
-                                    ))
-                                )}
-                            </ul>
-                        </section>) : null}
-
-                        <details className="pd-details-more">
-                            <summary>More details</summary>
-                            <div className="pd-tabs-content pd-tabs-content--inline">
-                                <div className="pd-tab-card">
-                                    <h3>Composition</h3>
-                                    <p>Selected varieties arranged for balance, freshness, and vase life.</p>
-                                </div>
-                                <div className="pd-tab-card">
-                                    <h3>Packaging</h3>
-                                    <p>Moisture-retaining packaging with a stabilised base for safe delivery.</p>
-                                </div>
-                            </div>
-                        </details>
+                    {p.customizable && (
+                        <div className="s-note">
+                            <h2>Make it personal</h2>
+                            <p>Want your own photo, song, names or colours? <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="s-link">Message us on Instagram</a> before you order.</p>
+                        </div>
+                    )}
+                    <div className="s-note">
+                        <h2>Delivery</h2>
+                        <p>Sent from Jaffna to anywhere in Sri Lanka. The cost depends on distance. You see it, with a 2% merchandise fee, before you pay.</p>
                     </div>
                 </div>
-            </main>
+            </div>
+
+            {FEATURES.REVIEWS && (
+                <section id="reviews" className="s-reviews s-section" style={{ paddingBottom: 0 }}>
+                    <div className="grid gap-3 content-start">
+                        <h2 className="s-display">Reviews</h2>
+                        {!user && <p>Bought this? <Link to="/login" className="s-link">Sign in</Link> to leave a review.</p>}
+                        {user && !reviewMeLoaded && <p>Checking whether you can review this…</p>}
+                        {user && myReview?.hasReview && (
+                            <p>
+                                {myReview.moderationStatus === 'pending'
+                                    ? 'Your review is waiting for approval.'
+                                    : myReview.moderationStatus === 'rejected'
+                                        ? 'Your review was not approved.'
+                                        : 'Thanks for your review.'}
+                            </p>
+                        )}
+                        {user && reviewMeLoaded && !myReview?.hasReview && !myReview?.canReview && <p>You can review this gift after you buy it.</p>}
+                        {user && reviewMeLoaded && !myReview?.hasReview && myReview?.canReview && (
+                            <form onSubmit={submitReview}>
+                                <div className="s-rate" role="group" aria-label="Your rating">
+                                    {[1, 2, 3, 4, 5].map((n) => (
+                                        <button key={n} type="button" className={n <= reviewRating ? 'is-on' : ''} onClick={() => setReviewRating(n)} aria-label={`${n} star${n > 1 ? 's' : ''}`} aria-pressed={n === reviewRating}>
+                                            <StarIcon />
+                                        </button>
+                                    ))}
+                                </div>
+                                <textarea className="form-control" rows={4} aria-label="Your review" placeholder="How was it?" value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} required minLength={3} maxLength={2000} />
+                                <button type="submit" className="s-btn mt-3" disabled={reviewBusy}>{reviewBusy ? 'Sending…' : 'Send review'}</button>
+                            </form>
+                        )}
+                        {reviewFeedback && <p role="status" className="font-medium">{reviewFeedback}</p>}
+                    </div>
+                    <ul>
+                        {reviews.length === 0 ? (
+                            <li>No reviews yet.</li>
+                        ) : (
+                            reviews.map((rev) => (
+                                <li key={rev._id || rev.id}>
+                                    <div className="s-reviews__who">
+                                        <strong>{rev.userName || 'Customer'}</strong>
+                                        <StarRating averageRating={rev.rating} />
+                                        <span style={{ color: 'var(--gm-ink-3)' }}>{formatReviewDate(rev.createdAt)}</span>
+                                    </div>
+                                    {rev.comment && <p>{rev.comment}</p>}
+                                </li>
+                            ))
+                        )}
+                    </ul>
+                </section>
+            )}
+
+            {related.length > 0 && (
+                <section className="s-section" style={{ paddingBottom: 0 }}>
+                    <div className="s-head"><h2 className="s-display">More {displayCategoryLabel(p.category).toLowerCase()}</h2></div>
+                    <ProductGrid products={related} four heading="h3" />
+                </section>
+            )}
         </div>
     );
 }

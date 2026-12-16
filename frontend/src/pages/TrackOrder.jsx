@@ -73,7 +73,7 @@ export default function TrackOrder() {
         <span className="text-slate-700 dark:text-slate-300">Track order</span>
       </nav>
 
-      <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">Track your order</h1>
+      <h1 className="s-display mb-4" style={{ fontSize: 'clamp(2.375rem, 5vw, 3.5rem)' }}>Track your order</h1>
       <p className="text-slate-600 dark:text-slate-400 mb-8 text-sm sm:text-base">
         Enter the order ID from your confirmation email and the email address on your account. If you’re signed in, you
         can also view orders under{' '}
@@ -113,7 +113,7 @@ export default function TrackOrder() {
           <button
             type="submit"
             disabled={trackLoading}
-            className="rounded-full bg-primary text-white font-bold px-8 py-3 hover:brightness-105 disabled:opacity-60"
+            className="s-btn"
           >
             {trackLoading ? 'Looking up…' : 'Track order'}
           </button>

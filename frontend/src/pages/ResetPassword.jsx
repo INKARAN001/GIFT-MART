@@ -67,7 +67,7 @@ export default function ResetPassword() {
 
                 <div className="login-form-panel signin active forgot-panel">
                     <form onSubmit={handleSubmit}>
-                        <h2>Reset Password</h2>
+                        <h2>Set a new password</h2>
                         <p className="forgot-hint">
                             Choose a strong new password for your account.
                         </p>
@@ -76,7 +76,7 @@ export default function ResetPassword() {
                         {success && <div className="form-success">{success}</div>}
 
                         <div className="form-group">
-                            <label>New Password</label>
+                            <label htmlFor="reset-new-password">New password</label>
                             <input
                                 id="reset-new-password"
                                 type="password"
@@ -92,7 +92,7 @@ export default function ResetPassword() {
                         </div>
 
                         <div className="form-group">
-                            <label>Confirm New Password</label>
+                            <label htmlFor="reset-confirm-password">Confirm new password</label>
                             <input
                                 id="reset-confirm-password"
                                 type="password"
@@ -112,7 +112,7 @@ export default function ResetPassword() {
                             className="btn-submit"
                             disabled={loading || !token || !!success}
                         >
-                            {loading ? 'Resetting...' : '🔐 Set New Password'}
+                            {loading ? 'Saving…' : 'Set new password'}
                         </button>
 
                         <button
@@ -120,7 +120,7 @@ export default function ResetPassword() {
                             className="btn-toggle"
                             onClick={() => navigate('/login')}
                         >
-                            ← Back to Sign In
+                            Back to sign in
                         </button>
                     </form>
                 </div>

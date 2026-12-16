@@ -710,7 +710,7 @@ function Reviews({ fetchWithAuth }) {
     return (
         <div style={{ width: '100%' }}>
             <h2 className="section-title">
-                <span className="material-symbols-outlined" style={{ color: '#5F9EA0' }}>reviews</span> Reviews
+                <span className="material-symbols-outlined" style={{ color: 'var(--gm-brand-ink)' }}>reviews</span> Reviews
             </h2>
             <p style={{ color: '#94a3b8', fontSize: '0.85rem', marginTop: '0.5rem' }}>
                 Approve to show on product pages. Reject to hide without deleting.
@@ -812,7 +812,7 @@ function AdminFeedback({ fetchWithAuth }) {
     return (
         <div style={{ width: '100%' }}>
             <h2 className="section-title">
-                <span className="material-symbols-outlined" style={{ color: '#5F9EA0' }}>mark_unread_chat_alt</span> Customer feedback
+                <span className="material-symbols-outlined" style={{ color: 'var(--gm-brand-ink)' }}>mark_unread_chat_alt</span> Customer feedback
             </h2>
             <p style={{ color: '#94a3b8', fontSize: '0.85rem', marginTop: '0.5rem' }}>
                 Messages sent from the Feedback page on the storefront.
@@ -1011,7 +1011,7 @@ export default function AdminPanel() {
                             {notifOpen && (
                                 <div className="admin-notif-dropdown" role="dialog" aria-label="Low stock products">
                                     <div className="admin-notif-dropdown-head">
-                                        <span className="material-symbols-outlined" style={{ fontSize: '1.125rem', color: '#5F9EA0' }}>warning</span>
+                                        <span className="material-symbols-outlined" style={{ fontSize: '1.125rem', color: 'var(--gm-brand-ink)' }}>warning</span>
                                         <span>Stock under 10</span>
                                     </div>
                                     {lowStockProducts.length === 0 ? (

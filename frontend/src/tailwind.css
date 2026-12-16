@@ -16,9 +16,6 @@
 }
 
 @layer components {
-  .layered-text {
-    text-shadow: 2px 2px 0px rgba(95, 158, 160, 0.28), 4px 4px 0px rgba(0, 0, 0, 0.1);
-  }
   .category-card:hover {
     transform: translateY(-8px) scale(1.02);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -31,7 +28,7 @@
     color: #1a1a2e;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   }
-  .overlay-badge-trending { background: linear-gradient(135deg, #5F9EA0 0%, #4B8A8C 100%); color: #fff; }
+  .overlay-badge-trending { background: linear-gradient(135deg, var(--gm-brand-ink) 0%, var(--gm-brand-deep) 100%); color: #fff; }
   .overlay-badge-new { background: linear-gradient(135deg, #2d5a27 0%, #1e3d1a 100%); color: #fff; }
   .overlay-badge-bestseller { background: linear-gradient(135deg, #1e3a5f 0%, #0f2744 100%); color: #fff; }
   .overlay-badge-popular { background: linear-gradient(135deg, #5c4a6e 0%, #3d2f4a 100%); color: #fff; }
@@ -42,14 +39,8 @@
     color: #1a1a2e;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   }
-  .text-gradient-primary {
-    background: linear-gradient(135deg, #5F9EA0 0%, #4B8A8C 50%, #2F6668 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
   .section-label {
     @apply inline-block text-xs font-bold uppercase tracking-[0.2em] mb-2;
-    color: #5F9EA0;
+    color: var(--gm-brand-ink);
   }
 }

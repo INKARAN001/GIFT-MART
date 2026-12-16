@@ -433,7 +433,7 @@ export default function InventorySection({ fetchWithAuth }) {
                     </td>
                     <td style={{ fontWeight: 700 }}>LKR {Number(p.price).toLocaleString()}</td>
                     <td>{p._sold}</td>
-                    <td style={{ color: '#5F9EA0', fontWeight: 600 }}>LKR {Math.round(p._revenue).toLocaleString()}</td>
+                    <td style={{ color: 'var(--gm-brand-ink)', fontWeight: 600 }}>LKR {Math.round(p._revenue).toLocaleString()}</td>
                     <td>
                       <span className={`item-badge ${(p.stock ?? 0) < 10 ? 'badge-pink' : 'badge-green'}`}>{p.stock}</span>
                     </td>
@@ -515,7 +515,7 @@ export default function InventorySection({ fetchWithAuth }) {
                   <span>Sold</span>
                   <span style={{ fontWeight: 600 }}>{p._sold}</span>
                   <span>Revenue</span>
-                  <span style={{ fontWeight: 600, color: '#5F9EA0' }}>LKR {Math.round(p._revenue).toLocaleString()}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--gm-brand-ink)' }}>LKR {Math.round(p._revenue).toLocaleString()}</span>
                   <span>Stock</span>
                   <span style={{ fontWeight: 600 }}>{p.stock}</span>
                   <span>Rating</span>

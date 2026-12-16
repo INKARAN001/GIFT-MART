@@ -212,8 +212,8 @@ export default function Profile() {
             marginBottom: '1.25rem',
             padding: '0.9rem 1rem',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, rgba(95, 158, 160, 0.12), rgba(232, 67, 147, 0.08))',
-            border: '1px solid rgba(95, 158, 160, 0.35)',
+            background: 'linear-gradient(135deg, rgba(15, 76, 99, 0.12), rgba(232, 67, 147, 0.08))',
+            border: '1px solid rgba(15, 76, 99, 0.35)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -452,7 +452,7 @@ export default function Profile() {
                         <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted, #64748b)' }}>{dateStr}</p>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <p style={{ margin: 0, fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold-muted, #5F9EA0)' }}>{formatLkr(order.total)}</p>
+                        <p style={{ margin: 0, fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold-muted, var(--gm-brand-ink))' }}>{formatLkr(order.total)}</p>
                         <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: 'var(--gm-ink-3)' }}>
                           {method} · {payStatus}
                         </p>
@@ -491,7 +491,7 @@ export default function Profile() {
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <Link
                                 to={`/product/${encodeURIComponent(pid)}`}
-                                style={{ fontWeight: 700, color: 'var(--primary, #5F9EA0)', textDecoration: 'none', fontSize: '0.95rem' }}
+                                style={{ fontWeight: 700, color: 'var(--primary, var(--gm-brand-ink))', textDecoration: 'none', fontSize: '0.95rem' }}
                               >
                                 {line.productName || 'Product'}
                               </Link>

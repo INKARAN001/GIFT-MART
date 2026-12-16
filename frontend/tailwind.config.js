@@ -8,14 +8,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#5F9EA0",
-        "background-light": "#EFF5DF",
-        "background-dark": "#15181c",
-        "slate-deep": "#1a252f",
+        primary: "rgb(var(--gm-brand-rgb) / <alpha-value>)",
+        "background-light": "#ffffff",
+        "background-dark": "#0E1619",
+        "slate-deep": "#0B2F3D",
       },
       fontFamily: {
-        display: ["Public Sans", "sans-serif"],
-        serif: ["Playfair Display", "serif"],
+        display: ["Anek Latin Variable", "Segoe UI", "system-ui", "sans-serif"],
+        serif: ["Anek Latin Variable", "Segoe UI", "system-ui", "sans-serif"],
       },
       borderRadius: {
         DEFAULT: "0.25rem",

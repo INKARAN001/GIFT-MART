@@ -1,37 +1,22 @@
-import React from 'react';
+const STAR = 'M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.600 7.700l5.800-.8z';
 
-/**
- * Shows 1–5 star rating and optional review count.
- * averageRating: 0–5 (can be decimal), reviewCount: number
- */
+/** Rating out of 5 with an optional count. Renders nothing until there is a rating. */
 export default function StarRating({ averageRating, reviewCount }) {
-    const value = Math.min(5, Math.max(0, Number(averageRating) || 0));
-    const count = Math.max(0, parseInt(reviewCount, 10) || 0);
+  const value = Math.min(5, Math.max(0, Number(averageRating) || 0));
+  const count = Math.max(0, parseInt(reviewCount, 10) || 0);
+  if (value === 0) return null;
+  return (
+    <span className="s-stars">
+      <svg viewBox="0 0 104 20" role="img" aria-label={`Rated ${value.toFixed(1)} out of 5`}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={i} d={STAR} transform={`translate(${i * 21} 0)`} fill={i < Math.round(value) ? 'var(--gm-ribbon)' : 'var(--gm-line-strong)'} />
+        ))}
+      </svg>
+      {count > 0 && <span>{count} review{count === 1 ? '' : 's'}</span>}
+    </span>
+  );
+}
 
-    return (
-        <div className="product-rating" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center' }} aria-label={`Rating: ${value} out of 5`}>
-                {[1, 2, 3, 4, 5].map((star) => (
-                    <span
-                        key={star}
-                        className="material-symbols-outlined"
-                        style={{
-                            fontSize: '1.1rem',
-                            color: star <= value ? 'var(--gold-muted)' : 'var(--page-gold-warm)',
-                            fontVariationSettings: star <= value ? '"FILL" 1' : '"FILL" 0'
-                        }}
-                    >
-                        star
-                    </span>
-                ))}
-            </span>
-            {count > 0 ? (
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    ({count} {count === 1 ? 'review' : 'reviews'})
-                </span>
-            ) : (
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>No reviews</span>
-            )}
-        </div>
-    );
+export function StarIcon() {
+  return <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden><path d={STAR} /></svg>;
 }

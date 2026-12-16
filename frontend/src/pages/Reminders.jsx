@@ -186,7 +186,7 @@ export default function Reminders() {
                 <div>
                   <p style={{ fontWeight: 700, color: 'var(--gm-ink)' }}>{r.title}</p>
                   {r.message && <p style={{ color: 'var(--gm-ink-3)', fontSize: '0.9rem', marginTop: '0.25rem' }}>{r.message}</p>}
-                  <p style={{ color: '#5F9EA0', fontSize: '0.85rem', marginTop: '0.5rem', fontWeight: 600 }}>{formatWhen(r.remindAt)}</p>
+                  <p style={{ color: 'var(--gm-brand-ink)', fontSize: '0.85rem', marginTop: '0.5rem', fontWeight: 600 }}>{formatWhen(r.remindAt)}</p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button type="button" onClick={() => startEdit(r)} style={{ padding: '0.35rem 0.65rem', borderRadius: '0.4rem', border: '1px solid var(--gm-line)', background: 'var(--gm-surface)', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem' }}>

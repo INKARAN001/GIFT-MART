@@ -231,8 +231,8 @@
   --warm-white: #F5F6F7;
 
   /* ── Mapped for components ── */
-  --primary: #5F9EA0;        /* cadet blue */
-  --primary-dark: #4B8A8C;
+  --primary: var(--gm-brand);
+  --primary-dark: var(--gm-brand-deep);
   --primary-light: #8BC1C3;
   --primary-color: var(--primary);
   --secondary: var(--charcoal);
@@ -266,8 +266,8 @@
   --radius: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
-  --font-sans: 'Outfit', 'Segoe UI', -apple-system, sans-serif;
-  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-fast: all 0.15s ease-in-out;
   --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -628,11 +628,11 @@ select {
 
 .product-card--expanded {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg), 0 8px 28px rgba(95, 158, 160, 0.18);
+  box-shadow: var(--shadow-lg), 0 8px 28px rgba(15, 76, 99, 0.18);
 }
 
 .product-card--expanded:hover {
-  border-color: var(--primary-color, #5f9ea0);
+  border-color: var(--primary-color, var(--gm-brand-ink));
 }
 
 .product-card-expanded-panel {
@@ -1645,7 +1645,7 @@ select.form-control {
 
 .gm-stepper__item--done:not(:last-child)::after,
 .gm-stepper__item--active:not(:last-child)::after {
-  background: linear-gradient(90deg, var(--gold-muted, #5f9ea0), #cbd5e1);
+  background: linear-gradient(90deg, var(--gold-muted, var(--gm-brand-ink)), #cbd5e1);
 }
 
 .gm-stepper__circle {
@@ -1665,8 +1665,8 @@ select.form-control {
 }
 
 .gm-stepper__item--active .gm-stepper__circle {
-  border-color: var(--gold-muted, #5f9ea0);
-  background: linear-gradient(135deg, var(--gold-light, #e8c547) 0%, var(--gold-muted, #5f9ea0) 100%);
+  border-color: var(--gold-muted, var(--gm-brand-ink));
+  background: linear-gradient(135deg, var(--gold-light, #e8c547) 0%, var(--gold-muted, var(--gm-brand-ink)) 100%);
   color: var(--charcoal, #1e293b);
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
 }
